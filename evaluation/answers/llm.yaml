@@ -1,0 +1,67 @@
+llm_d1:
+  dev:
+    strong: {met: all, text: "Temperature 0 makes the answers more stable, but a stable answer can still be false. The model also forgets everything between two sessions. They need a database for the customers and reliable sources with checks for the facts."}
+    vague: {met: [], text: "Their expectations are high. Language models have limits and the project should be scoped properly."}
+    reply: {met: all, text: "Temperature 0 only makes the output repeatable, not true. The model keeps nothing once the session is over. I would add a customer database and retrieval of verified documents."}
+    wrong:
+      temperature_is_truth: {met: [memory, solution], text: "The temperature part is right: at 0 the model stops inventing and only gives true facts. For the customers, however, the model keeps nothing between sessions, so they need a database."}
+      context_is_memory: {met: [temperature], text: "Temperature 0 only reduces randomness, it does not make the facts true. But remembering customers is fine, because the model learns from each conversation and keeps it in memory."}
+  test:
+    strong: {met: all, text: "Two misunderstandings. Zero temperature means same input, same output, even when the output is nonsense. And once a call is over the model has no trace of it. So plan a customer store and ground the answers in real documents."}
+    vague: {met: [], text: "I'd say it's a bit optimistic, but with the right model and some work it can be a good product."}
+    reply: {met: all, text: "To be specific, a zero temperature gives consistent answers, which can be consistently wrong. The model has no memory from one session to the next. So you store the customer data yourself and verify the answers."}
+    wrong:
+      temperature_is_truth: {met: [memory, solution], text: "With temperature 0 hallucinations disappear, good choice. What will not work is the memory: each session starts from scratch for the model, so store the customers' history in a database."}
+      context_is_memory: {met: [temperature], text: "I'd correct the first point: temperature 0 gives you repeatable text, not truthful text. The second point is OK, the model remembers every customer it has talked to by itself."}
+llm_q1:
+  dev:
+    strong: {met: all, text: "It changes the probabilities used to pick the next token. With a low temperature the most likely tokens dominate, so the text is focused and repeatable. With a high temperature the choice is more random and the text more varied."}
+    vague: {met: [], text: "It is a parameter that you set when you call the model, usually between 0 and 1. It has an influence on the answers."}
+    reply: {met: all, text: "It acts on the randomness of the sampling. Low values give stable and predictable answers, high values give diverse answers."}
+    wrong:
+      temperature_is_truth: {met: [], text: "It controls the truthfulness of the model. At 0 the model only says things that are correct, and when you raise it the model starts to say false things."}
+  test:
+    strong: {met: all, text: "Before drawing the next token, the scores are divided by the temperature. Near zero the favourite token nearly always wins, so you get the same text each time. Crank it up and unlikely tokens get a chance, so the output is more surprising."}
+    vague: {met: [], text: "It's like the creativity setting. I usually keep the default value and it works fine."}
+    reply: {met: all, text: "Technically it makes the draw of the next token more or less random. Low: the same safe words each time. High: more variety."}
+    wrong:
+      temperature_is_truth: {met: [], text: "It sets how accurate the facts are. Put it at 0 and every statement is guaranteed to be true, which is why banks use 0."}
+llm_q2:
+  dev:
+    strong: {met: all, text: "A language model is trained to predict likely text, not to check facts, so it can produce false but fluent sentences. I would ground it in trusted documents with RAG, and verify the citations before showing the answer."}
+    vague: {met: [], text: "Hallucinations are a well-known problem of these models. Newer models are better, so I would choose a recent one."}
+    reply: {met: all, text: "They happen because the model predicts plausible words without verifying them. I would connect it to a document base and add a human review for sensitive answers."}
+    wrong:
+      temperature_is_truth: {met: [], text: "They come from a temperature that is too high. If you set it to 0, the model only gives correct facts and the hallucinations disappear, so nothing else is needed."}
+  test:
+    strong: {met: all, text: "Its job is to continue text in a believable way, truth is not part of the objective. In production I'd give it retrieved sources and a calculator, let it answer 'I don't know', and track errors on a test set."}
+    vague: {met: [], text: "Because AI is not perfect. You need to write good prompts and warn the users."}
+    reply: {met: all, text: "The deeper reason is that it is optimised for probable words, not true ones. So I'd feed it verified data through retrieval and check that each answer is backed by a source."}
+    wrong:
+      temperature_is_truth: {met: [cause], text: "The model just predicts probable words. But the fix is simple: a temperature of 0 forces it to tell the truth, so in production you set 0 and the problem is solved."}
+llm_q3:
+  dev:
+    strong: {met: all, text: "The application resends the whole conversation with each new message, so the model reads it again. The limit is the context window: when the conversation is too long, old messages must be cut or summarised."}
+    vague: {met: [], text: "Modern chatbots are designed to follow a conversation. There are some limits, but they are improving quickly."}
+    reply: {met: all, text: "At each call the previous messages are included in the prompt. When they no longer fit in the context window, the oldest ones are dropped."}
+    wrong:
+      context_is_memory: {met: [], text: "The model stores what you say in its own memory and learns from it during the chat. The limit is that it can take a while before it has really learned something."}
+  test:
+    strong: {met: all, text: "It's a trick of the app: every request carries the past messages along with the new one. It works until you hit the maximum number of tokens, after which something has to be left out."}
+    vague: {met: [], text: "There's some kind of history somewhere. For the limits, I suppose very long chats work less well."}
+    reply: {met: all, text: "The history is sent again by the application with each request. And the number of tokens in the context window caps how much can be sent."}
+    wrong:
+      context_is_memory: {met: [], text: "Language models have an internal memory, a bit like us. After five messages it still remembers them by itself, the application has nothing to do. It may forget after a few days."}
+llm_q4:
+  dev:
+    strong: {met: all, text: "I save the preferences in a database outside the model. At the start of a session I load the relevant ones and add them to the prompt. Users must be able to view and delete what is stored."}
+    vague: {met: [], text: "I would use a good model with memory features and test it with a few users for a month."}
+    reply: {met: all, text: "The preferences are stored in a user profile in a database, then inserted in the prompt when the user comes back. I would ask for consent and allow deletion."}
+    wrong:
+      context_is_memory: {met: [], text: "There is nothing special to design. If the user tells the model their preferences once, the model learns them and will still know them the following month."}
+  test:
+    strong: {met: all, text: "Keep a small profile table per user, update it when they express a preference, and slip the useful lines in the system prompt next time. Since it's personal data, add an erase button and a retention period."}
+    vague: {met: [], text: "It's mostly a product question, you have to decide what is worth remembering with the designers."}
+    reply: {met: all, text: "On the technical side, I'd write the preferences to a database and read them back into the prompt at the next visit. The user must agree and be able to delete them."}
+    wrong:
+      context_is_memory: {met: [], text: "Just keep using the same model. Each conversation updates its knowledge of the user, so after a month it will remember the preferences without any storage."}

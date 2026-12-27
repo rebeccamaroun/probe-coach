@@ -1,0 +1,102 @@
+order: 5
+topic: llm
+title: Language model fundamentals
+questions:
+  - id: llm_d1
+    stage: diagnostic
+    difficulty: 2
+    objective: Explain the role of temperature and of the context window.
+    text: >-
+      A team sets the temperature to 0 and expects a chatbot that never invents facts and remembers every
+      customer. What do you tell them?
+    probes: [temperature_is_truth, context_is_memory]
+    criteria:
+      - {id: temperature, weight: 2, description: "Explains that temperature 0 makes outputs more repeatable but not factually correct.", follow_up: "What does temperature 0 change exactly?"}
+      - {id: memory, weight: 2, description: "Explains that the model keeps nothing between independent calls or sessions.", follow_up: "What does the model keep once a conversation is over?"}
+      - {id: solution, weight: 1, description: "Proposes a solution, such as external storage of customer data, retrieval of sources or answer checks.", follow_up: "What would you add to the system to meet these needs?"}
+    reference: >-
+      Temperature 0 makes outputs repeatable, not true. The model keeps nothing between sessions. The
+      application needs its own storage for customers, and reliable sources with checks for facts.
+  - id: llm_q1
+    stage: interview
+    difficulty: 1
+    objective: Describe the effect of temperature on sampling.
+    text: What does the temperature parameter do when a language model generates text?
+    probes: [temperature_is_truth]
+    criteria:
+      - {id: distribution, weight: 2, description: "Says that temperature changes the probability distribution of the next token, or how random the sampling is.", follow_up: "What does it act on when the model picks the next token?"}
+      - {id: low_high, weight: 2, description: "Contrasts low temperature (focused, repeatable) with high temperature (varied).", follow_up: "What is the difference between a low and a high value?"}
+    reference: >-
+      It rescales the distribution of the next token. A low value gives focused and repeatable outputs, a
+      high value gives more varied outputs.
+  - id: llm_q2
+    stage: interview
+    difficulty: 2
+    objective: Explain hallucinations and choose real countermeasures.
+    text: Why do language models hallucinate, and how would you reduce the problem in production?
+    probes: [temperature_is_truth]
+    criteria:
+      - {id: cause, weight: 2, description: "Explains that the model is trained to predict plausible tokens, not to verify facts.", follow_up: "What is the model actually trained to do?"}
+      - {id: grounding, weight: 2, description: "Proposes grounding in reliable sources or tools, such as RAG, a database or a calculator.", follow_up: "Where could the model get reliable facts?"}
+      - {id: control, weight: 1, description: "Adds a control, such as citation checks, permission to abstain, evaluation or human review.", follow_up: "How would you catch the remaining errors?"}
+    reference: >-
+      The model predicts plausible tokens and does not verify facts. I would ground it in sources or tools,
+      check citations and let it say that it does not know.
+  - id: llm_q3
+    stage: interview
+    difficulty: 2
+    objective: Explain how a chat application keeps a history.
+    text: >-
+      A chatbot built on a language model API seems to remember what you said five messages ago. How does it
+      work, and what are the limits?
+    probes: [context_is_memory]
+    criteria:
+      - {id: resend, weight: 2, description: "Says that the application sends the previous messages again with each call.", follow_up: "What does the application send with each new message?"}
+      - {id: limit, weight: 2, description: "Mentions that the context window limits how much history fits.", follow_up: "What happens when the conversation becomes very long?"}
+    reference: >-
+      The application resends the earlier messages with each call. The context window limits this history,
+      so old messages end up truncated or summarised.
+  - id: llm_q4
+    stage: interview
+    difficulty: 3
+    objective: Design a long-term memory outside the model.
+    text: >-
+      You want an assistant that remembers the preferences of a user from one month to the next. How do you
+      design this memory?
+    probes: [context_is_memory]
+    criteria:
+      - {id: store, weight: 2, description: "Stores the preferences outside the model, for example in a database or a user profile.", follow_up: "Where do the preferences live between two sessions?"}
+      - {id: inject, weight: 2, description: "Retrieves the relevant preferences and adds them to the prompt of the next session.", follow_up: "How does the model get to know them again?"}
+      - {id: privacy, weight: 1, description: "Considers privacy, consent, deletion or updating of the stored data.", follow_up: "What rights should the user have over this data?"}
+    reference: >-
+      I store the preferences in a user profile outside the model, retrieve the relevant ones and add them
+      to the prompt. The user can see, correct and delete them.
+exercises:
+  - id: llm_e1
+    misconception: temperature_is_truth
+    difficulty: 1
+    objective: Separate repeatability from truth.
+    template: >-
+      At temperature 0, a model answers the same wrong date {n} times out of {n}. What did the low
+      temperature guarantee here, and what did it not guarantee?
+    variants:
+      - {n: 10}
+      - {n: 25}
+    criteria:
+      - {id: repeatable, weight: 1, description: "Says that the low temperature gave repeatable or consistent answers.", follow_up: "What is constant here?"}
+      - {id: not_true, weight: 1, description: "Says that the low temperature did not guarantee a correct answer.", follow_up: "Is the answer right?"}
+    reference: It guaranteed repeatable answers, not correct ones.
+  - id: llm_e2
+    misconception: context_is_memory
+    difficulty: 1
+    objective: Predict what a model knows in a new call.
+    template: >-
+      In call {a} you tell a model your first name. In call {b}, sent separately without any history, you ask
+      for your name. Can the model answer, and what should the application have done?
+    variants:
+      - {a: 1, b: 2}
+      - {a: 3, b: 4}
+    criteria:
+      - {id: cannot, weight: 1, description: "Says that the model cannot know the name.", follow_up: "What does the model receive in the second call?"}
+      - {id: resend, weight: 1, description: "Says that the application should send the name or the history again.", follow_up: "What should the application send?"}
+    reference: It cannot answer. The application should have included the name or the history in the second call.

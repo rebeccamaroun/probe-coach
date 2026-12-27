@@ -1,0 +1,104 @@
+order: 2
+topic: overfitting
+title: Overfitting and regularisation
+questions:
+  - id: overfitting_d1
+    stage: diagnostic
+    difficulty: 2
+    objective: Recognise overfitting from two scores and propose a suitable remedy.
+    text: >-
+      A model reaches 99% on the training set and 72% on the validation set. What is happening, and would
+      you strengthen or weaken the regularisation?
+    probes: [train_score_trust, regularisation_direction]
+    criteria:
+      - {id: diagnosis, weight: 2, description: "Diagnoses overfitting, or says that the model memorised the training data and does not generalise.", follow_up: "What does the gap between the two scores tell you?"}
+      - {id: direction, weight: 2, description: "Says that the regularisation should be strengthened.", follow_up: "Would you make the penalty stronger or weaker?"}
+      - {id: reason, weight: 1, description: "Explains that stronger regularisation simplifies the model or reduces its variance.", follow_up: "Why would that change help?"}
+    reference: >-
+      The gap shows overfitting. I would strengthen the regularisation, because it simplifies the model
+      and reduces its variance, then check the validation score again.
+  - id: overfitting_q1
+    stage: interview
+    difficulty: 1
+    objective: Explain why the training score does not estimate future performance.
+    text: >-
+      A candidate model has a perfect score on its training data. Would you deploy it? Explain your
+      reasoning.
+    probes: [train_score_trust]
+    criteria:
+      - {id: not_enough, weight: 2, description: "Refuses to conclude from the training score alone.", follow_up: "What does a perfect training score really prove?"}
+      - {id: held_out, weight: 2, description: "Asks for a score on data kept out of training, such as a validation set, a test set or cross-validation.", follow_up: "What would you look at before deciding?"}
+    reference: >-
+      Not on that basis. The model may have memorised its examples, so I would first measure it on data
+      kept out of training.
+  - id: overfitting_q2
+    stage: interview
+    difficulty: 2
+    objective: Compare models on validation performance.
+    text: >-
+      Model A scores 98% in training and 80% in validation. Model B scores 88% in training and 86% in
+      validation. Which one do you choose and why?
+    probes: [train_score_trust]
+    criteria:
+      - {id: choice, weight: 2, description: "Chooses model B.", follow_up: "Which model do you finally keep?"}
+      - {id: validation, weight: 2, description: "Justifies the choice with the validation score.", follow_up: "Which of the four figures drives your decision?"}
+      - {id: gap, weight: 1, description: "Notes that the large gap of model A shows overfitting.", follow_up: "How do you read the difference between the two scores of model A?"}
+    reference: >-
+      Model B, because its validation score is higher. The 18-point gap of model A shows that it overfits.
+  - id: overfitting_q3
+    stage: interview
+    difficulty: 2
+    objective: Describe the effect of L2 regularisation on weights and complexity.
+    text: What does L2 regularisation do to a model, and what happens if you increase its strength too much?
+    probes: [regularisation_direction]
+    criteria:
+      - {id: shrinks, weight: 2, description: "Says that L2 penalises large weights or shrinks them towards zero.", follow_up: "What happens to the weights themselves?"}
+      - {id: too_strong, weight: 2, description: "Says that a penalty that is too strong leads to underfitting or a model that is too simple.", follow_up: "What goes wrong if the penalty becomes huge?"}
+    reference: >-
+      L2 penalises large weights and shrinks them towards zero, which simplifies the model. If the penalty
+      is too strong, the model underfits.
+  - id: overfitting_q4
+    stage: interview
+    difficulty: 3
+    objective: Choose a remedy after telling bias from variance.
+    text: >-
+      Your model has a high error on both the training and the validation sets. A teammate suggests more
+      regularisation. What do you answer?
+    probes: [regularisation_direction]
+    criteria:
+      - {id: diagnosis, weight: 2, description: "Diagnoses underfitting or high bias.", follow_up: "What do two high errors tell you about the model?"}
+      - {id: refuses, weight: 2, description: "Explains that more regularisation would not help or would make things worse.", follow_up: "What would more regularisation do in this situation?"}
+      - {id: remedy, weight: 1, description: "Proposes a suitable remedy, such as a richer model, better features, longer training or a weaker penalty.", follow_up: "What would you try instead?"}
+    reference: >-
+      Two high errors point to underfitting. More regularisation would make it worse. I would weaken it,
+      add features or use a richer model.
+exercises:
+  - id: overfitting_e1
+    misconception: train_score_trust
+    difficulty: 1
+    objective: Read the right score to choose a model.
+    template: >-
+      Tree A scores {train_a}% in training and {valid_a}% in validation. Tree B scores {train_b}% in
+      training and {valid_b}% in validation. Which tree should work better on new data, and which score
+      tells you so?
+    variants:
+      - {train_a: 100, valid_a: 65, train_b: 82, valid_b: 79}
+      - {train_a: 97, valid_a: 70, train_b: 85, valid_b: 83}
+    criteria:
+      - {id: choice, weight: 1, description: "Chooses tree B.", follow_up: "Which tree do you keep?"}
+      - {id: validation, weight: 1, description: "Relies on the validation score.", follow_up: "Which score did you use?"}
+    reference: Tree B, because its validation score is higher.
+  - id: overfitting_e2
+    misconception: regularisation_direction
+    difficulty: 1
+    objective: Predict the effect of a stronger penalty.
+    template: >-
+      You train the same linear model twice, with an L2 penalty of {low} and then of {high}. Which version
+      has the smaller weights, and which one is the simpler model?
+    variants:
+      - {low: 1, high: 100}
+      - {low: 2, high: 50}
+    criteria:
+      - {id: smaller, weight: 1, description: "Says that the version with the stronger (higher) penalty has the smaller weights.", follow_up: "Which penalty shrinks the weights most?"}
+      - {id: simpler, weight: 1, description: "Says that the version with the stronger (higher) penalty is the simpler model.", follow_up: "Which version is simpler?"}
+    reference: The version with the stronger penalty has smaller weights and is the simpler model.

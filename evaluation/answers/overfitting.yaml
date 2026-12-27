@@ -1,0 +1,67 @@
+overfitting_d1:
+  dev:
+    strong: {met: all, text: "This is overfitting: the model memorised the training set and does not generalise. I would make the regularisation stronger, because it forces a simpler model with less variance."}
+    vague: {met: [], text: "There is a difference between the two scores, so I would adjust the hyperparameters and see how it evolves."}
+    reply: {met: all, text: "The gap means that it overfits. I would increase the penalty, which reduces the complexity of the model."}
+    wrong:
+      train_score_trust: {met: [], text: "The model is excellent, 99% shows that it has learned the task very well. The validation set is probably just harder. I would not touch the regularisation."}
+      regularisation_direction: {met: [diagnosis], text: "It is overfitting. I would weaken the regularisation, because a strong penalty makes the model more complex and that is what causes the overfitting."}
+  test:
+    strong: {met: all, text: "27 points between train and validation: it learned the training rows by heart. Stronger regularisation, definitely, since it keeps weights small and the model simpler, so it should transfer better."}
+    vague: {met: [], text: "Something is not ideal between the two sets. Regularisation can play a role, so I'd experiment with it."}
+    reply: {met: all, text: "The model fits the training data too closely and fails to generalise. So more regularisation, to limit its flexibility."}
+    wrong:
+      train_score_trust: {met: [], text: "With 99% I would say the model is nearly perfect and will do great in production. The 72% is only a sampling accident, so I'd leave everything as it is."}
+      regularisation_direction: {met: [diagnosis], text: "Classic overfitting. You have to reduce the regularisation: the more you regularise, the more flexible the model gets and the more it sticks to the training data."}
+overfitting_q1:
+  dev:
+    strong: {met: all, text: "No, a perfect training score can simply mean that the model memorised the examples. I would check its score on a validation or test set that it has never seen."}
+    vague: {met: [], text: "Probably not right away. There are many things to consider before a deployment."}
+    reply: {met: all, text: "A perfect training score proves nothing about new data. I want to see the results on a held-out test set first."}
+    wrong:
+      train_score_trust: {met: [], text: "Yes. A perfect score means that the model has understood the data completely, so it will make very few mistakes once deployed."}
+  test:
+    strong: {met: all, text: "Certainly not on that number. Kids who learn the answers of an exam by heart also get full marks. Give me a cross-validation or unseen data, then I'll decide."}
+    vague: {met: [], text: "I would be cautious, perfect results are rare in practice."}
+    reply: {met: all, text: "Because it can come from memorising the training rows, so it's not a proof of quality. I'd evaluate on data it did not train on."}
+    wrong:
+      train_score_trust: {met: [], text: "I would deploy it, 100% is the best result you can hope for. If it gets every training example right, it will be right on new customers too."}
+overfitting_q2:
+  dev:
+    strong: {met: all, text: "Model B, because it does better on validation, 86% against 80%. Model A loses 18 points between training and validation, so it is overfitting."}
+    vague: {met: [], text: "Both have advantages. I would compare them in more detail, including their speed and their complexity."}
+    reply: {met: all, text: "I keep B, its validation score is the highest. The big drop of A from training to validation is a sign of overfitting."}
+    wrong:
+      train_score_trust: {met: [], text: "Model A, because 98% is far above 88%. It has learned much more from the data, so it is the stronger model."}
+  test:
+    strong: {met: all, text: "B without hesitation: on unseen data it gets 86 and A only 80. A's 98 in training followed by such a fall tells me it memorised its data."}
+    vague: {met: [], text: "Hard to say with only four numbers, the two models are quite close in the end."}
+    reply: {met: all, text: "If I must decide, B: 86% in validation is better than 80%. And A falls a lot after training, it overfits."}
+    wrong:
+      train_score_trust: {met: [], text: "I'd go for A. Training performance is where you see the real capacity of a model, and 98% beats 88% clearly."}
+overfitting_q3:
+  dev:
+    strong: {met: all, text: "It adds a penalty on the squared weights, so the weights shrink towards zero. If it is too strong, the model becomes too simple and underfits."}
+    vague: {met: [], text: "L2 is a regularisation technique that helps to get a better model. You have to find the right value."}
+    reply: {met: all, text: "It pushes the weights towards small values. With a huge penalty, almost nothing is learned any more and the model underfits."}
+    wrong:
+      regularisation_direction: {met: [], text: "L2 gives more freedom to the weights so that the model can capture complex patterns. If you increase it too much, the model becomes too complex and overfits."}
+  test:
+    strong: {met: all, text: "Big coefficients get punished, so they all end up closer to 0. Turn the knob too far and the model is nearly flat, it cannot even fit the training data."}
+    vague: {met: [], text: "It is something we add to the loss. Too much of it is not good, there is a sweet spot."}
+    reply: {met: all, text: "What we add is a cost on large weights, which keeps them small. Too much of it gives a model that is too simple and underfits."}
+    wrong:
+      regularisation_direction: {met: [], text: "It makes the model more expressive. The stronger the L2, the closer the curve follows every training point, so with too much of it you get overfitting."}
+overfitting_q4:
+  dev:
+    strong: {met: all, text: "Both errors are high, so the model underfits, it has a high bias. More regularisation would make that worse. I would rather lower the penalty or add better features."}
+    vague: {met: [], text: "It could be worth testing. In general, regularisation is a good practice, but I would discuss it with the team."}
+    reply: {met: all, text: "Thinking again, two high errors mean underfitting. Adding regularisation would simplify the model even more and hurt. I would try a more flexible model."}
+    wrong:
+      regularisation_direction: {met: [diagnosis], text: "Good idea. The model underfits, and stronger regularisation gives it more flexibility, so both errors should go down."}
+  test:
+    strong: {met: all, text: "I'd say no: it's already bad on training data, so it's underfitting. A bigger penalty ties its hands further. Let's train longer or give it richer inputs."}
+    vague: {met: [], text: "Why not, the errors are high so something has to change. We can always run the experiment."}
+    reply: {met: all, text: "Actually the model is too simple, since it fails on training as well. More penalty would only make this worse, so I'd use a more complex model."}
+    wrong:
+      regularisation_direction: {met: [diagnosis], text: "I agree with the teammate. High error everywhere means the model is too simple, and increasing the regularisation is how you make a model more powerful."}

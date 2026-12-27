@@ -1,0 +1,67 @@
+rag_d1:
+  dev:
+    strong: {met: all, text: "The question is turned into an embedding, the closest chunks are retrieved and inserted in the prompt, then the model writes the answer. The model learns nothing, its weights stay the same. The chunks can be off topic or outdated, so they must be checked."}
+    vague: {met: [], text: "The system uses the documents to give a better answer than the model alone. It is quite reliable in general."}
+    reply: {met: all, text: "First we search for the passages closest to the question and put them in the prompt. The weights of the model do not move. Some passages may be wrong or irrelevant, so I would verify them."}
+    wrong:
+      rag_is_training: {met: [], text: "The documents are used to train the model a bit more, so its weights absorb the new knowledge. Then the user asks a question and the model answers from what it has just learned."}
+      similarity_is_truth: {met: [pipeline, no_training], text: "The question is embedded, we retrieve the nearest chunks and add them to the prompt. The weights are not modified. And yes, we can trust the chunks, because a high similarity score guarantees that they are correct."}
+  test:
+    strong: {met: all, text: "We look up the passages nearest to the question in the index and paste them in the prompt, and the model answers with them under its eyes. No learning happens, the parameters are frozen. What comes back from the search may be irrelevant, so you need a check."}
+    vague: {met: [], text: "Basically it connects the chatbot with the company's documents, so that it knows more things."}
+    reply: {met: all, text: "Concretely, a search finds the relevant passages and they are added to the prompt. The model's parameters are not updated. And no, you cannot trust every passage, some are out of date."}
+    wrong:
+      rag_is_training: {met: [], text: "RAG fine-tunes the language model on your documents. After that step the knowledge is stored in the weights and the model can answer the questions of the users."}
+      similarity_is_truth: {met: [pipeline, no_training], text: "Search the index with the question's vector, put the best passages in the prompt, generate. The model itself does not change. The top passages are the right ones by construction, since their similarity is the highest, so no verification is needed."}
+rag_q1:
+  dev:
+    strong: {met: all, text: "RAG retrieves documents and adds them to the prompt, the model itself does not change. Fine-tuning continues the training and modifies the weights. I use RAG for facts that change often and fine-tuning for a tone or a format."}
+    vague: {met: [], text: "Both are ways to adapt a language model to your needs. RAG is more recent and often cheaper."}
+    reply: {met: all, text: "RAG only changes what is in the prompt by adding retrieved texts. Fine-tuning changes the weights through more training. RAG is better when information changes every week."}
+    wrong:
+      rag_is_training: {met: [finetuning], text: "They are almost the same. Both update the weights of the model with your documents, except that RAG does this training faster, just before answering."}
+  test:
+    strong: {met: all, text: "With RAG you hand the model an open book: retrieved pages go in the prompt, its parameters stay put. Fine-tuning sends it back to school, the weights get updated. For a price list that moves daily I'd go RAG."}
+    vague: {met: [], text: "Fine-tuning is heavier and RAG is lighter. The choice depends on the budget and on the project."}
+    reply: {met: all, text: "Fine-tuning retrains the model, so its weights change. RAG leaves the model alone and gives it documents in the prompt. I'd take fine-tuning to impose a style, for instance."}
+    wrong:
+      rag_is_training: {met: [], text: "RAG is a kind of training where the model memorises your documents in its parameters. Fine-tuning is mostly about changing the prompt so the answers fit better."}
+rag_q2:
+  dev:
+    strong: {met: all, text: "Each week I re-embed the new versions of the policies in the index and delete the old ones. There is no training of the model, so the training cost is zero."}
+    vague: {met: [], text: "I would set up an automatic weekly process with some monitoring, and estimate its cost with the cloud team."}
+    reply: {met: all, text: "The process updates the vector index with the new documents and removes last week's versions. The language model does not need any training."}
+    wrong:
+      rag_is_training: {met: [], text: "Every week we launch a new training of the RAG model on the updated policies, so its weights contain the latest rules. It costs several hours of GPU each time."}
+  test:
+    strong: {met: all, text: "Only the index moves: chunk the changed policies, embed them, replace the outdated chunks. Model training? None at all, just a few embedding calls."}
+    vague: {met: [], text: "You need someone in charge of the updates, and a good versioning of the policies in the company."}
+    reply: {met: all, text: "That person would trigger the re-indexing of the changed documents and drop the expired ones from the index. No model training is involved."}
+    wrong:
+      rag_is_training: {met: [], text: "The model has to be retrained on the new policies each week, otherwise RAG would keep answering with the old weights. So you should plan a weekly training budget."}
+rag_q3:
+  dev:
+    strong: {met: all, text: "Not automatically. 0.92 only says that the chunk talks about a similar subject, not that it is true or that it answers. I would add a reranker and check the source and the date of the document."}
+    vague: {met: [], text: "0.92 is quite high. I would still be careful, it depends on the use case and on the users."}
+    reply: {met: all, text: "It measures how close the texts are in meaning, not whether the content is correct. I would check the date and the source, and use a relevance grader."}
+    wrong:
+      similarity_is_truth: {met: [], text: "Yes. Above 0.9 the chunk is certainly the right one, so its content is correct and the assistant can use it directly. There is nothing more to check."}
+  test:
+    strong: {met: all, text: "Careful, cosine compares themes. A sentence and its negation can both score 0.92. Before using it I'd have a reranker judge whether it really answers, and I'd look at which document it comes from and when it was written."}
+    vague: {met: [], text: "It's a nice score. Maybe compare with the scores of the other chunks to get an idea."}
+    reply: {met: all, text: "The score tells you the topic is close, it says nothing about truth. I'd verify the origin and the freshness of the document before answering."}
+    wrong:
+      similarity_is_truth: {met: [], text: "Sure, 0.92 means there is a 92% probability that the chunk contains the right answer. That's safe enough, so I would not add any control."}
+rag_q4:
+  dev:
+    strong: {met: all, text: "I first read the retrieved chunks to see if the right information is there, since a high score does not prove it. If it is there, I check whether the answer is faithful to the chunks. Then I measure recall at k on annotated questions."}
+    vague: {met: [], text: "I would look at the logs, try a few changes in the prompt and see whether the answer improves."}
+    reply: {met: all, text: "I check whether the chunks really contain the answer, and separately whether the generated text respects the chunks. To know how frequent it is, I run a set of annotated questions."}
+    wrong:
+      similarity_is_truth: {met: [], text: "Since the similarity scores are high, the retrieved chunks are necessarily right. So the problem can only come from the language model, and I would replace it with a bigger one."}
+  test:
+    strong: {met: all, text: "Split the problem in two. Do the chunks hold the correct fact, never mind their score? If not, it's retrieval. If yes, did the model stick to them or make something up? And I'd repeat that over a labelled test set to see the pattern."}
+    vague: {met: [], text: "I'd debug step by step, starting with the configuration, and ask users for more examples."}
+    reply: {met: all, text: "Step one, open the chunks and see if the answer is in them. Step two, compare the generated answer with those chunks. And I'd build a small annotated question set to measure both."}
+    wrong:
+      similarity_is_truth: {met: [], text: "High similarity means retrieval did its job and the passages are correct, no need to look at them. I would lower the temperature or change the model."}

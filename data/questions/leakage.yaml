@@ -1,0 +1,103 @@
+order: 3
+topic: leakage
+title: Data leakage and validation
+questions:
+  - id: leakage_d1
+    stage: diagnostic
+    difficulty: 2
+    objective: Order the steps of a clean evaluation protocol.
+    text: >-
+      You need to scale the features, tune hyperparameters and report a final score. In which order do you
+      work, and which part of the data do you use at each step?
+    probes: [preprocess_before_split, tuning_on_test]
+    criteria:
+      - {id: split_first, weight: 2, description: "Splits the data before fitting the scaler, or fits the scaler on the training part only.", follow_up: "On which rows exactly do you fit the scaler?"}
+      - {id: tune_validation, weight: 2, description: "Tunes hyperparameters with a validation set or cross-validation.", follow_up: "Which data do you use to compare hyperparameters?"}
+      - {id: test_last, weight: 1, description: "Keeps the test set for a single final evaluation.", follow_up: "When do you open the test set?"}
+    reference: >-
+      Split first. Fit the scaler on the training part, tune with a validation set or cross-validation,
+      then use the test set once for the final score.
+  - id: leakage_q1
+    stage: interview
+    difficulty: 1
+    objective: Explain why preprocessing is fitted on training data only.
+    text: Why should a scaler be fitted on the training set only, and what do you do with the test set?
+    probes: [preprocess_before_split]
+    criteria:
+      - {id: reason, weight: 2, description: "Explains that fitting on all the data lets information about the test set leak into training, or makes the score optimistic.", follow_up: "What would go wrong if the scaler had seen the test rows?"}
+      - {id: apply, weight: 2, description: "Says that the scaler fitted on the training set is applied unchanged to the test set.", follow_up: "So how do you transform the test rows?"}
+    reference: >-
+      Otherwise the statistics of the test set leak into training and the score is optimistic. The test
+      set is only transformed with the scaler fitted on the training set.
+  - id: leakage_q2
+    stage: interview
+    difficulty: 2
+    objective: Keep preprocessing inside cross-validation.
+    text: >-
+      You select the 20 best features out of 5,000, then run a cross-validation and get an excellent score.
+      What could be wrong with this procedure?
+    probes: [preprocess_before_split]
+    criteria:
+      - {id: leak, weight: 2, description: "Identifies that the feature selection used the full dataset, including the validation folds.", follow_up: "Which rows were used to select the 20 features?"}
+      - {id: fix, weight: 2, description: "Proposes to redo the selection inside each fold, on its training part, for example with a pipeline.", follow_up: "How would you correct the procedure?"}
+    reference: >-
+      The selection has seen the validation folds, so the score is optimistic. The selection has to be
+      repeated inside each fold, for example with a pipeline.
+  - id: leakage_q3
+    stage: interview
+    difficulty: 2
+    objective: Give each data split its role.
+    text: >-
+      You compared 30 configurations and kept the one with the best test score. Can you publish that score
+      as the performance of your model?
+    probes: [tuning_on_test]
+    criteria:
+      - {id: optimistic, weight: 2, description: "Says that the score is optimistic or biased because the test set was used for the selection.", follow_up: "What role did the test set play in your choice?"}
+      - {id: fix, weight: 2, description: "Proposes to select on validation data or with cross-validation, and to keep an untouched test set for the final score.", follow_up: "How would you organise the data to get an honest score?"}
+    reference: >-
+      No. The test set took part in the selection, so its score is optimistic. I would choose with
+      validation data and measure the winner on data that was never used.
+  - id: leakage_q4
+    stage: interview
+    difficulty: 3
+    objective: Design an evaluation for temporal data without leakage.
+    text: >-
+      You predict next month's sales from three years of history and must choose between two models. How do
+      you organise the evaluation?
+    probes: [tuning_on_test]
+    criteria:
+      - {id: chronological, weight: 2, description: "Uses a chronological split, training on the past and evaluating on later data.", follow_up: "How do you split the three years?"}
+      - {id: validation, weight: 2, description: "Chooses between the two models on a validation period that is distinct from the final test period.", follow_up: "Which period decides between the two models?"}
+      - {id: future, weight: 1, description: "Explains that a random split would use the future to predict the past, or checks that features are known at prediction time.", follow_up: "What is the danger of a random split here?"}
+    reference: >-
+      I train on the oldest data, choose the model on a later validation period and keep the most recent
+      months for the final test. A random split would use the future to predict the past.
+exercises:
+  - id: leakage_e1
+    misconception: preprocess_before_split
+    difficulty: 1
+    objective: Fit a transformation on the right rows.
+    template: >-
+      You have {train} training rows and {test} test rows, and you want to replace missing ages with the
+      mean age. Which rows do you use to compute the mean, and what do you put in the missing test values?
+    variants:
+      - {train: 800, test: 200}
+      - {train: 900, test: 300}
+    criteria:
+      - {id: train_only, weight: 1, description: "Computes the mean on the training rows only.", follow_up: "Which rows enter the mean?"}
+      - {id: reuse, weight: 1, description: "Fills the missing test values with the mean computed on the training rows.", follow_up: "Which value goes in the test rows?"}
+    reference: Compute the mean on the training rows only and use that same mean in the test rows.
+  - id: leakage_e2
+    misconception: tuning_on_test
+    difficulty: 1
+    objective: Choose the split that selects a model.
+    template: >-
+      You have a training set, a validation set and a test set, and {n} models to compare. Which set decides
+      the winner, and how many times do you use the test set?
+    variants:
+      - {n: 5}
+      - {n: 12}
+    criteria:
+      - {id: validation, weight: 1, description: "Uses the validation set to pick the winner.", follow_up: "Which set decides?"}
+      - {id: once, weight: 1, description: "Uses the test set once, at the end, on the chosen model.", follow_up: "How often do you open the test set?"}
+    reference: The validation set decides. The test set is used once, at the end, for the winner.

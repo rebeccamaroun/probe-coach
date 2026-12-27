@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Probe: local sessions, profiles and traces stay on the machine
+var_data/
