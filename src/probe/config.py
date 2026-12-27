@@ -43,7 +43,7 @@ class PolicySettings(BaseModel):
 class Settings(BaseModel):
     provider: str = "gemini"
     gemini_api_key: str = Field("", repr=False)
-    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_model: str = "gemini-3.1-flash-lite"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3:4b-instruct"
     limits: Limits = Limits()

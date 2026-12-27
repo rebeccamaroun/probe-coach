@@ -37,6 +37,9 @@ from probe.tracing import Tracer
 RESULTS = Path(__file__).parent / "results"
 FAILURE_RATES = (0.1, 0.3, 0.6, 1.0)
 WORKERS = 6
+# The free tier allows 500 calls a day for each model. Development used up the quota of the first,
+# so the test examples were run with a model that had no part in the adjustments.
+MODELS = {"dev": "gemini-3.5-flash-lite", "test": "gemini-3.1-flash-lite"}
 
 
 class PatientProvider:
@@ -46,7 +49,7 @@ class PatientProvider:
     others.
     """
 
-    def __init__(self, inner: Provider, *, tries: int = 12, seconds_between_calls: float = 4.2):
+    def __init__(self, inner: Provider, *, tries: int = 60, seconds_between_calls: float = 4.2):
         self.model = inner.model
         self._inner = inner
         self._tries = tries
@@ -61,15 +64,16 @@ class PatientProvider:
         time.sleep(max(0.0, start - time.monotonic()))
 
     def complete(self, request: LLMRequest) -> Completion:
-        for _ in range(self._tries):
+        for attempt in range(1, self._tries + 1):
             self._wait_turn()
             try:
                 return self._inner.complete(request)
             except ProviderError as error:
                 if not error.retryable:
                     raise
-                print(f"Waiting {error.retry_after:.0f} s: {error}", flush=True)
-                time.sleep(error.retry_after)
+                delay = min(error.retry_after * attempt, 60)
+                print(f"Waiting {delay:.0f} s: {error}", flush=True)
+                time.sleep(delay)
         raise ProviderError("The model is still unavailable.", retryable=False)
 
 
@@ -405,15 +409,17 @@ def main() -> None:
     parser.add_argument("--live", action="store_true", help="call the model when needed")
     parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
     options = parser.parse_args()
-    settings = load_settings()
     recordings = Recordings(RECORDINGS_DIR / "evaluation.jsonl")
-    if options.live:
-        provider: Provider = RecordingProvider(
-            PatientProvider(build_provider(settings)), recordings
-        )
-    else:
-        provider = ReplayProvider(settings.model, recordings)
     for split in ("dev", "test") if options.split == "all" else (options.split,):
+        settings = load_settings().model_copy(
+            update={"provider": "gemini", "gemini_model": MODELS[split]}
+        )
+        if options.live:
+            provider: Provider = RecordingProvider(
+                PatientProvider(build_provider(settings)), recordings
+            )
+        else:
+            provider = ReplayProvider(settings.model, recordings)
         summary = evaluate(split, settings, provider)
         print(json.dumps({k: summary[k] for k in ("grading", "interviews", "failures")}, indent=1))
 

@@ -1,0 +1,3202 @@
+[
+ {
+  "question": "metrics_d1",
+  "topic": "metrics",
+  "kind": "strong",
+  "answer": "So we have 25 alerts and 10 are true, that gives a precision of 0.4. For accuracy I'd be careful: only 20 transactions in 1,000 are fraud, so answering 'no fraud' all the time beats this model on accuracy.",
+  "expected_met": [
+   "baseline",
+   "denominator",
+   "value"
+  ],
+  "found_met": [
+   "baseline",
+   "denominator",
+   "value"
+  ],
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_d1",
+  "topic": "metrics",
+  "kind": "vague",
+  "answer": "Well, precision would be about how precise the alerts are, and the accuracy needs to be put in context.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_d1",
+  "topic": "metrics",
+  "kind": "follow_up",
+  "answer": "Well, precision would be about how precise the alerts are, and the accuracy needs to be put in context. OK, precisely: 10 correct alerts over the 25 alerts, 40%. The context is that frauds are only 2% of the data, so a high accuracy is easy to get without catching anything.",
+  "expected_met": [
+   "baseline",
+   "denominator",
+   "value"
+  ],
+  "found_met": [
+   "baseline",
+   "denominator",
+   "value"
+  ],
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_d1",
+  "topic": "metrics",
+  "kind": "misconception",
+  "answer": "We caught 10 of the 20 frauds, so the precision is 50%. I would not trust the accuracy because the classes are so unbalanced, always saying 'normal' would do better.",
+  "expected_met": [
+   "baseline"
+  ],
+  "found_met": [
+   "baseline"
+  ],
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "found_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.4,
+  "score": 0.4,
+  "simple_score": 0.8,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_d1",
+  "topic": "metrics",
+  "kind": "misconception",
+  "answer": "10 of the 25 alerts are correct, that's 40% precision. Still, 97.5% of all transactions are classified correctly, which proves the model works really well.",
+  "expected_met": [
+   "denominator",
+   "value"
+  ],
+  "found_met": [
+   "denominator",
+   "value"
+  ],
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "found_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.5,
+  "score": 0.5,
+  "simple_score": 0.5,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q1",
+  "topic": "metrics",
+  "kind": "strong",
+  "answer": "I'd say: when our tool rings the bell, precision is how often it's right to ring. Recall is how many of the real problems made the bell ring at all. Think of a smoke detector: false alarms hurt precision, fires it sleeps through hurt recall.",
+  "expected_met": [
+   "example",
+   "precision",
+   "recall"
+  ],
+  "found_met": [
+   "example",
+   "precision",
+   "recall"
+  ],
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q1",
+  "topic": "metrics",
+  "kind": "vague",
+  "answer": "Both measure how good the model is, but from different angles. One is stricter than the other.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q1",
+  "topic": "metrics",
+  "kind": "follow_up",
+  "answer": "Both measure how good the model is, but from different angles. One is stricter than the other. Precision: of the items the model selects, the proportion that are truly positive. Recall: of the truly positive items, the proportion the model selects. With a cancer test, recall is about not missing sick people.",
+  "expected_met": [
+   "example",
+   "precision",
+   "recall"
+  ],
+  "found_met": [
+   "example",
+   "precision",
+   "recall"
+  ],
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q1",
+  "topic": "metrics",
+  "kind": "misconception",
+  "answer": "Recall means that when the model says yes, it is right. Precision means that it does not miss any of the actual positive cases.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "found_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q2",
+  "topic": "metrics",
+  "kind": "strong",
+  "answer": "There are 40 ill patients and we detect 30, that's a recall of 0.75. The other quarter of ill patients gets a wrong all-clear, which is dangerous.",
+  "expected_met": [
+   "meaning",
+   "value"
+  ],
+  "found_met": [
+   "meaning",
+   "value"
+  ],
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q2",
+  "topic": "metrics",
+  "kind": "vague",
+  "answer": "Recall is important in medicine. I think the value is decent but we would need to see if it is acceptable for doctors.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q2",
+  "topic": "metrics",
+  "kind": "follow_up",
+  "answer": "Recall is important in medicine. I think the value is decent but we would need to see if it is acceptable for doctors. Right, 30/40 gives 75%. In practice we detect 75% of the ill people, and the remaining 10 do not get treated.",
+  "expected_met": [
+   "meaning",
+   "value"
+  ],
+  "found_met": [
+   "meaning",
+   "value"
+  ],
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q2",
+  "topic": "metrics",
+  "kind": "misconception",
+  "answer": "50 patients are flagged and 30 of them are ill, so recall equals 60%. It tells the patient how much they can trust a positive result.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "found_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.4,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q3",
+  "topic": "metrics",
+  "kind": "strong",
+  "answer": "I'd tell them that a one-line script returning 'stays' for everybody has the same 95%. Show me an F1 or a precision-recall curve for the leavers, then we can talk.",
+  "expected_met": [
+   "baseline",
+   "metric"
+  ],
+  "found_met": [
+   "baseline",
+   "metric"
+  ],
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q3",
+  "topic": "metrics",
+  "kind": "vague",
+  "answer": "It's a good start, but a single number is never enough and there may be something behind it.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q3",
+  "topic": "metrics",
+  "kind": "follow_up",
+  "answer": "It's a good start, but a single number is never enough and there may be something behind it. What is behind it is that 95% of people stay, so predicting 'stay' every time reaches the same number. Better to report recall on the people who leave.",
+  "expected_met": [
+   "baseline",
+   "metric"
+  ],
+  "found_met": [
+   "baseline",
+   "metric"
+  ],
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q3",
+  "topic": "metrics",
+  "kind": "misconception",
+  "answer": "With 95% accuracy the model is right almost all the time, so I would say it is a great model and we can rely on it to spot the customers who leave.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "found_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q4",
+  "topic": "metrics",
+  "kind": "strong",
+  "answer": "A false negative costs a lot here, so I want a very high recall on defects. I pick the cut-off by weighing the cost of a miss against the cost of a check, which pushes it down. We will inspect more good parts for nothing, that's the price.",
+  "expected_met": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "found_met": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.8,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q4",
+  "topic": "metrics",
+  "kind": "vague",
+  "answer": "It depends on the context. You need a good metric and a good threshold, and you can tune them on some data.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q4",
+  "topic": "metrics",
+  "kind": "follow_up",
+  "answer": "It depends on the context. You need a good metric and a good threshold, and you can tune them on some data. Here the metric is recall, since we cannot afford to miss defects. The threshold goes down so the model flags more parts. That means more false positives to inspect.",
+  "expected_met": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "found_met": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_q4",
+  "topic": "metrics",
+  "kind": "misconception",
+  "answer": "Accuracy is the right summary, it covers all parts. I keep the default threshold of 0.5 and as long as accuracy stays around 99% the model does its job.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "found_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_d1",
+  "topic": "overfitting",
+  "kind": "strong",
+  "answer": "27 points between train and validation: it learned the training rows by heart. Stronger regularisation, definitely, since it keeps weights small and the model simpler, so it should transfer better.",
+  "expected_met": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "found_met": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_d1",
+  "topic": "overfitting",
+  "kind": "vague",
+  "answer": "Something is not ideal between the two sets. Regularisation can play a role, so I'd experiment with it.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_d1",
+  "topic": "overfitting",
+  "kind": "follow_up",
+  "answer": "Something is not ideal between the two sets. Regularisation can play a role, so I'd experiment with it. The model fits the training data too closely and fails to generalise. So more regularisation, to limit its flexibility.",
+  "expected_met": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "found_met": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.7,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_d1",
+  "topic": "overfitting",
+  "kind": "misconception",
+  "answer": "With 99% I would say the model is nearly perfect and will do great in production. The 72% is only a sampling accident, so I'd leave everything as it is.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "found_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_d1",
+  "topic": "overfitting",
+  "kind": "misconception",
+  "answer": "Classic overfitting. You have to reduce the regularisation: the more you regularise, the more flexible the model gets and the more it sticks to the training data.",
+  "expected_met": [
+   "diagnosis"
+  ],
+  "found_met": [
+   "diagnosis"
+  ],
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "found_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.4,
+  "score": 0.4,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q1",
+  "topic": "overfitting",
+  "kind": "strong",
+  "answer": "Certainly not on that number. Kids who learn the answers of an exam by heart also get full marks. Give me a cross-validation or unseen data, then I'll decide.",
+  "expected_met": [
+   "held_out",
+   "not_enough"
+  ],
+  "found_met": [
+   "held_out",
+   "not_enough"
+  ],
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q1",
+  "topic": "overfitting",
+  "kind": "vague",
+  "answer": "I would be cautious, perfect results are rare in practice.",
+  "expected_met": [],
+  "found_met": [
+   "not_enough"
+  ],
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.5,
+  "simple_score": 0.4,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q1",
+  "topic": "overfitting",
+  "kind": "follow_up",
+  "answer": "I would be cautious, perfect results are rare in practice. Because it can come from memorising the training rows, so it's not a proof of quality. I'd evaluate on data it did not train on.",
+  "expected_met": [
+   "held_out",
+   "not_enough"
+  ],
+  "found_met": [
+   "held_out",
+   "not_enough"
+  ],
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.8,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q1",
+  "topic": "overfitting",
+  "kind": "misconception",
+  "answer": "I would deploy it, 100% is the best result you can hope for. If it gets every training example right, it will be right on new customers too.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "found_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q2",
+  "topic": "overfitting",
+  "kind": "strong",
+  "answer": "B without hesitation: on unseen data it gets 86 and A only 80. A's 98 in training followed by such a fall tells me it memorised its data.",
+  "expected_met": [
+   "choice",
+   "gap",
+   "validation"
+  ],
+  "found_met": [
+   "choice",
+   "gap",
+   "validation"
+  ],
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q2",
+  "topic": "overfitting",
+  "kind": "vague",
+  "answer": "Hard to say with only four numbers, the two models are quite close in the end.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q2",
+  "topic": "overfitting",
+  "kind": "follow_up",
+  "answer": "Hard to say with only four numbers, the two models are quite close in the end. If I must decide, B: 86% in validation is better than 80%. And A falls a lot after training, it overfits.",
+  "expected_met": [
+   "choice",
+   "gap",
+   "validation"
+  ],
+  "found_met": [
+   "choice",
+   "gap",
+   "validation"
+  ],
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.8,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q2",
+  "topic": "overfitting",
+  "kind": "misconception",
+  "answer": "I'd go for A. Training performance is where you see the real capacity of a model, and 98% beats 88% clearly.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "found_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q3",
+  "topic": "overfitting",
+  "kind": "strong",
+  "answer": "Big coefficients get punished, so they all end up closer to 0. Turn the knob too far and the model is nearly flat, it cannot even fit the training data.",
+  "expected_met": [
+   "shrinks",
+   "too_strong"
+  ],
+  "found_met": [
+   "shrinks",
+   "too_strong"
+  ],
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q3",
+  "topic": "overfitting",
+  "kind": "vague",
+  "answer": "It is something we add to the loss. Too much of it is not good, there is a sweet spot.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q3",
+  "topic": "overfitting",
+  "kind": "follow_up",
+  "answer": "It is something we add to the loss. Too much of it is not good, there is a sweet spot. What we add is a cost on large weights, which keeps them small. Too much of it gives a model that is too simple and underfits.",
+  "expected_met": [
+   "shrinks",
+   "too_strong"
+  ],
+  "found_met": [
+   "too_strong"
+  ],
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 0.5,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": false,
+  "corrections": [
+   "shrinks: rejected, the quote is not in the answer"
+  ]
+ },
+ {
+  "question": "overfitting_q3",
+  "topic": "overfitting",
+  "kind": "misconception",
+  "answer": "It makes the model more expressive. The stronger the L2, the closer the curve follows every training point, so with too much of it you get overfitting.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "found_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q4",
+  "topic": "overfitting",
+  "kind": "strong",
+  "answer": "I'd say no: it's already bad on training data, so it's underfitting. A bigger penalty ties its hands further. Let's train longer or give it richer inputs.",
+  "expected_met": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "found_met": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q4",
+  "topic": "overfitting",
+  "kind": "vague",
+  "answer": "Why not, the errors are high so something has to change. We can always run the experiment.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q4",
+  "topic": "overfitting",
+  "kind": "follow_up",
+  "answer": "Why not, the errors are high so something has to change. We can always run the experiment. Actually the model is too simple, since it fails on training as well. More penalty would only make this worse, so I'd use a more complex model.",
+  "expected_met": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "found_met": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.8,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_q4",
+  "topic": "overfitting",
+  "kind": "misconception",
+  "answer": "I agree with the teammate. High error everywhere means the model is too simple, and increasing the regularisation is how you make a model more powerful.",
+  "expected_met": [
+   "diagnosis"
+  ],
+  "found_met": [
+   "diagnosis"
+  ],
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "found_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.4,
+  "score": 0.4,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_d1",
+  "topic": "leakage",
+  "kind": "strong",
+  "answer": "Split before anything else. The scaler learns its mean and variance from the training rows. Hyperparameters go through a 5-fold cross-validation on training data. Test comes last, one shot, and that's the number I report.",
+  "expected_met": [
+   "split_first",
+   "test_last",
+   "tune_validation"
+  ],
+  "found_met": [
+   "split_first",
+   "test_last",
+   "tune_validation"
+  ],
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_d1",
+  "topic": "leakage",
+  "kind": "vague",
+  "answer": "Scaling, tuning, scoring, more or less in that order. Each step has its data.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_d1",
+  "topic": "leakage",
+  "kind": "follow_up",
+  "answer": "Scaling, tuning, scoring, more or less in that order. Each step has its data. To be exact, I separate the sets first and fit the scaler on train only. Tuning is done on a validation set. The test set is touched once, for the final figure.",
+  "expected_met": [
+   "split_first",
+   "test_last",
+   "tune_validation"
+  ],
+  "found_met": [
+   "split_first",
+   "test_last",
+   "tune_validation"
+  ],
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_d1",
+  "topic": "leakage",
+  "kind": "misconception",
+  "answer": "Step one, standardise all the rows together, it's cleaner that way. Step two, split. Step three, tune on validation. Step four, one final measure on test.",
+  "expected_met": [
+   "test_last",
+   "tune_validation"
+  ],
+  "found_met": [
+   "test_last",
+   "tune_validation"
+  ],
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "found_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.5,
+  "score": 0.5,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_d1",
+  "topic": "leakage",
+  "kind": "misconception",
+  "answer": "I cut the data in train and test, scale using the training statistics, and then run my grid search by looking at the test accuracy until I get the best configuration.",
+  "expected_met": [
+   "split_first"
+  ],
+  "found_met": [
+   "split_first"
+  ],
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "found_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.4,
+  "score": 0.4,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q1",
+  "topic": "leakage",
+  "kind": "strong",
+  "answer": "The test set plays the role of future data. Using its mean would be peeking, and the evaluation would look better than reality. You keep the training mean and std and apply them as they are to the test rows.",
+  "expected_met": [
+   "apply",
+   "reason"
+  ],
+  "found_met": [
+   "apply",
+   "reason"
+  ],
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q1",
+  "topic": "leakage",
+  "kind": "vague",
+  "answer": "The training set is where the learning happens, so the scaler goes there. For the test set you do the needful.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q1",
+  "topic": "leakage",
+  "kind": "follow_up",
+  "answer": "The training set is where the learning happens, so the scaler goes there. For the test set you do the needful. If you include test rows, you leak information and the evaluation is biased. For the test rows you reuse the scaler already fitted on training.",
+  "expected_met": [
+   "apply",
+   "reason"
+  ],
+  "found_met": [
+   "apply",
+   "reason"
+  ],
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.7,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q1",
+  "topic": "leakage",
+  "kind": "misconception",
+  "answer": "Honestly you should fit it on the complete dataset before splitting, so that train and test are on exactly the same scale. Otherwise the test set would be scaled badly.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "found_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q2",
+  "topic": "leakage",
+  "kind": "strong",
+  "answer": "The selection step already peeked at the rows that will serve as validation. With 5,000 candidates some will correlate by luck. Fix: select features within every fold, using only that fold's training rows.",
+  "expected_met": [
+   "fix",
+   "leak"
+  ],
+  "found_met": [
+   "fix",
+   "leak"
+  ],
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q2",
+  "topic": "leakage",
+  "kind": "vague",
+  "answer": "Maybe the number 20 is arbitrary. I would try with 10 or 50 features to see if the result is stable.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q2",
+  "topic": "leakage",
+  "kind": "follow_up",
+  "answer": "Maybe the number 20 is arbitrary. I would try with 10 or 50 features to see if the result is stable. All rows were used to pick the features, validation rows included, so there is leakage. The selection has to happen inside the cross-validation loop.",
+  "expected_met": [
+   "fix",
+   "leak"
+  ],
+  "found_met": [
+   "fix",
+   "leak"
+  ],
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.8,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q2",
+  "topic": "leakage",
+  "kind": "misconception",
+  "answer": "I see no problem: feature selection is preprocessing, so it is done once on the entire dataset before any split. The score can be trusted.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "found_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q3",
+  "topic": "leakage",
+  "kind": "strong",
+  "answer": "Not honestly. With 30 tries, one of them gets lucky on that sample, so the number is inflated. Selection belongs on a validation set, and the publishable score comes from data left alone until the end.",
+  "expected_met": [
+   "fix",
+   "optimistic"
+  ],
+  "found_met": [
+   "fix",
+   "optimistic"
+  ],
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q3",
+  "topic": "leakage",
+  "kind": "vague",
+  "answer": "It depends on the journal or the client, some ask for more information than a single score.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q3",
+  "topic": "leakage",
+  "kind": "follow_up",
+  "answer": "It depends on the journal or the client, some ask for more information than a single score. The issue is that the test set was used to select, so the figure is optimistic. I'd redo the choice on validation data and score the winner once on a fresh test set.",
+  "expected_met": [
+   "fix",
+   "optimistic"
+  ],
+  "found_met": [
+   "fix",
+   "optimistic"
+  ],
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q3",
+  "topic": "leakage",
+  "kind": "misconception",
+  "answer": "Sure. It was measured on the test set, so it is reliable. Picking the configuration with the highest test score is how model selection works.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "found_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q4",
+  "topic": "leakage",
+  "kind": "strong",
+  "answer": "Past for training, then a block of later months to pick between the two, then the most recent block, untouched, for the final error. No shuffling, or tomorrow's sales would leak into yesterday's forecast.",
+  "expected_met": [
+   "chronological",
+   "future",
+   "validation"
+  ],
+  "found_met": [
+   "chronological",
+   "future",
+   "validation"
+  ],
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q4",
+  "topic": "leakage",
+  "kind": "vague",
+  "answer": "Three years is not a lot, so I would use as much as possible for training and check the predictions visually.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q4",
+  "topic": "leakage",
+  "kind": "follow_up",
+  "answer": "Three years is not a lot, so I would use as much as possible for training and check the predictions visually. So I'd train on the older years, use the next period to decide between the models and the final months only for testing. Shuffling the dates would be cheating with future information.",
+  "expected_met": [
+   "chronological",
+   "future",
+   "validation"
+  ],
+  "found_met": [
+   "chronological",
+   "future",
+   "validation"
+  ],
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_q4",
+  "topic": "leakage",
+  "kind": "misconception",
+  "answer": "Chronological split: 2.5 years to train and the last 6 months to test. Whichever model wins on the test months is the one I keep, and the test error I got is the number I communicate.",
+  "expected_met": [
+   "chronological"
+  ],
+  "found_met": [
+   "chronological"
+  ],
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "found_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.4,
+  "score": 0.4,
+  "simple_score": 0.6,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_d1",
+  "topic": "rag",
+  "kind": "strong",
+  "answer": "We look up the passages nearest to the question in the index and paste them in the prompt, and the model answers with them under its eyes. No learning happens, the parameters are frozen. What comes back from the search may be irrelevant, so you need a check.",
+  "expected_met": [
+   "check",
+   "no_training",
+   "pipeline"
+  ],
+  "found_met": [
+   "check",
+   "no_training",
+   "pipeline"
+  ],
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.8,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_d1",
+  "topic": "rag",
+  "kind": "vague",
+  "answer": "Basically it connects the chatbot with the company's documents, so that it knows more things.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_d1",
+  "topic": "rag",
+  "kind": "follow_up",
+  "answer": "Basically it connects the chatbot with the company's documents, so that it knows more things. Concretely, a search finds the relevant passages and they are added to the prompt. The model's parameters are not updated. And no, you cannot trust every passage, some are out of date.",
+  "expected_met": [
+   "check",
+   "no_training",
+   "pipeline"
+  ],
+  "found_met": [
+   "check",
+   "no_training",
+   "pipeline"
+  ],
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.7,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_d1",
+  "topic": "rag",
+  "kind": "misconception",
+  "answer": "RAG fine-tunes the language model on your documents. After that step the knowledge is stored in the weights and the model can answer the questions of the users.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "found_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_d1",
+  "topic": "rag",
+  "kind": "misconception",
+  "answer": "Search the index with the question's vector, put the best passages in the prompt, generate. The model itself does not change. The top passages are the right ones by construction, since their similarity is the highest, so no verification is needed.",
+  "expected_met": [
+   "no_training",
+   "pipeline"
+  ],
+  "found_met": [
+   "no_training",
+   "pipeline"
+  ],
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "found_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.5,
+  "score": 0.5,
+  "simple_score": 0.5,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q1",
+  "topic": "rag",
+  "kind": "strong",
+  "answer": "With RAG you hand the model an open book: retrieved pages go in the prompt, its parameters stay put. Fine-tuning sends it back to school, the weights get updated. For a price list that moves daily I'd go RAG.",
+  "expected_met": [
+   "finetuning",
+   "rag",
+   "usage"
+  ],
+  "found_met": [
+   "finetuning",
+   "rag",
+   "usage"
+  ],
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q1",
+  "topic": "rag",
+  "kind": "vague",
+  "answer": "Fine-tuning is heavier and RAG is lighter. The choice depends on the budget and on the project.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q1",
+  "topic": "rag",
+  "kind": "follow_up",
+  "answer": "Fine-tuning is heavier and RAG is lighter. The choice depends on the budget and on the project. Fine-tuning retrains the model, so its weights change. RAG leaves the model alone and gives it documents in the prompt. I'd take fine-tuning to impose a style, for instance.",
+  "expected_met": [
+   "finetuning",
+   "rag",
+   "usage"
+  ],
+  "found_met": [
+   "finetuning",
+   "rag",
+   "usage"
+  ],
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q1",
+  "topic": "rag",
+  "kind": "misconception",
+  "answer": "RAG is a kind of training where the model memorises your documents in its parameters. Fine-tuning is mostly about changing the prompt so the answers fit better.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "found_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q2",
+  "topic": "rag",
+  "kind": "strong",
+  "answer": "Only the index moves: chunk the changed policies, embed them, replace the outdated chunks. Model training? None at all, just a few embedding calls.",
+  "expected_met": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "found_met": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q2",
+  "topic": "rag",
+  "kind": "vague",
+  "answer": "You need someone in charge of the updates, and a good versioning of the policies in the company.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q2",
+  "topic": "rag",
+  "kind": "follow_up",
+  "answer": "You need someone in charge of the updates, and a good versioning of the policies in the company. That person would trigger the re-indexing of the changed documents and drop the expired ones from the index. No model training is involved.",
+  "expected_met": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "found_met": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.7,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q2",
+  "topic": "rag",
+  "kind": "misconception",
+  "answer": "The model has to be retrained on the new policies each week, otherwise RAG would keep answering with the old weights. So you should plan a weekly training budget.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "found_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q3",
+  "topic": "rag",
+  "kind": "strong",
+  "answer": "Careful, cosine compares themes. A sentence and its negation can both score 0.92. Before using it I'd have a reranker judge whether it really answers, and I'd look at which document it comes from and when it was written.",
+  "expected_met": [
+   "check",
+   "meaning"
+  ],
+  "found_met": [
+   "check",
+   "meaning"
+  ],
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q3",
+  "topic": "rag",
+  "kind": "vague",
+  "answer": "It's a nice score. Maybe compare with the scores of the other chunks to get an idea.",
+  "expected_met": [],
+  "found_met": [
+   "check"
+  ],
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.5,
+  "simple_score": 0.6,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q3",
+  "topic": "rag",
+  "kind": "follow_up",
+  "answer": "It's a nice score. Maybe compare with the scores of the other chunks to get an idea. The score tells you the topic is close, it says nothing about truth. I'd verify the origin and the freshness of the document before answering.",
+  "expected_met": [
+   "check",
+   "meaning"
+  ],
+  "found_met": [
+   "check",
+   "meaning"
+  ],
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.7,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q3",
+  "topic": "rag",
+  "kind": "misconception",
+  "answer": "Sure, 0.92 means there is a 92% probability that the chunk contains the right answer. That's safe enough, so I would not add any control.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "found_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q4",
+  "topic": "rag",
+  "kind": "strong",
+  "answer": "Split the problem in two. Do the chunks hold the correct fact, never mind their score? If not, it's retrieval. If yes, did the model stick to them or make something up? And I'd repeat that over a labelled test set to see the pattern.",
+  "expected_met": [
+   "dataset",
+   "generation",
+   "retrieval"
+  ],
+  "found_met": [
+   "dataset",
+   "generation",
+   "retrieval"
+  ],
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q4",
+  "topic": "rag",
+  "kind": "vague",
+  "answer": "I'd debug step by step, starting with the configuration, and ask users for more examples.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_q4",
+  "topic": "rag",
+  "kind": "follow_up",
+  "answer": "I'd debug step by step, starting with the configuration, and ask users for more examples. Step one, open the chunks and see if the answer is in them. Step two, compare the generated answer with those chunks. And I'd build a small annotated question set to measure both.",
+  "expected_met": [
+   "dataset",
+   "generation",
+   "retrieval"
+  ],
+  "found_met": [
+   "dataset",
+   "generation",
+   "retrieval"
+  ],
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.4,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_q4",
+  "topic": "rag",
+  "kind": "misconception",
+  "answer": "High similarity means retrieval did its job and the passages are correct, no need to look at them. I would lower the temperature or change the model.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "found_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_d1",
+  "topic": "llm",
+  "kind": "strong",
+  "answer": "Two misunderstandings. Zero temperature means same input, same output, even when the output is nonsense. And once a call is over the model has no trace of it. So plan a customer store and ground the answers in real documents.",
+  "expected_met": [
+   "memory",
+   "solution",
+   "temperature"
+  ],
+  "found_met": [
+   "memory",
+   "solution",
+   "temperature"
+  ],
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_d1",
+  "topic": "llm",
+  "kind": "vague",
+  "answer": "I'd say it's a bit optimistic, but with the right model and some work it can be a good product.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_d1",
+  "topic": "llm",
+  "kind": "follow_up",
+  "answer": "I'd say it's a bit optimistic, but with the right model and some work it can be a good product. To be specific, a zero temperature gives consistent answers, which can be consistently wrong. The model has no memory from one session to the next. So you store the customer data yourself and verify the answers.",
+  "expected_met": [
+   "memory",
+   "solution",
+   "temperature"
+  ],
+  "found_met": [
+   "memory",
+   "solution",
+   "temperature"
+  ],
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.7,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_d1",
+  "topic": "llm",
+  "kind": "misconception",
+  "answer": "With temperature 0 hallucinations disappear, good choice. What will not work is the memory: each session starts from scratch for the model, so store the customers' history in a database.",
+  "expected_met": [
+   "memory",
+   "solution"
+  ],
+  "found_met": [
+   "memory",
+   "solution"
+  ],
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "found_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.5,
+  "score": 0.5,
+  "simple_score": 0.7,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_d1",
+  "topic": "llm",
+  "kind": "misconception",
+  "answer": "I'd correct the first point: temperature 0 gives you repeatable text, not truthful text. The second point is OK, the model remembers every customer it has talked to by itself.",
+  "expected_met": [
+   "temperature"
+  ],
+  "found_met": [
+   "temperature"
+  ],
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "found_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.4,
+  "score": 0.4,
+  "simple_score": 0.4,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q1",
+  "topic": "llm",
+  "kind": "strong",
+  "answer": "Before drawing the next token, the scores are divided by the temperature. Near zero the favourite token nearly always wins, so you get the same text each time. Crank it up and unlikely tokens get a chance, so the output is more surprising.",
+  "expected_met": [
+   "distribution",
+   "low_high"
+  ],
+  "found_met": [
+   "distribution",
+   "low_high"
+  ],
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q1",
+  "topic": "llm",
+  "kind": "vague",
+  "answer": "It's like the creativity setting. I usually keep the default value and it works fine.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.4,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q1",
+  "topic": "llm",
+  "kind": "follow_up",
+  "answer": "It's like the creativity setting. I usually keep the default value and it works fine. Technically it makes the draw of the next token more or less random. Low: the same safe words each time. High: more variety.",
+  "expected_met": [
+   "distribution",
+   "low_high"
+  ],
+  "found_met": [
+   "distribution",
+   "low_high"
+  ],
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q1",
+  "topic": "llm",
+  "kind": "misconception",
+  "answer": "It sets how accurate the facts are. Put it at 0 and every statement is guaranteed to be true, which is why banks use 0.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "found_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q2",
+  "topic": "llm",
+  "kind": "strong",
+  "answer": "Its job is to continue text in a believable way, truth is not part of the objective. In production I'd give it retrieved sources and a calculator, let it answer 'I don't know', and track errors on a test set.",
+  "expected_met": [
+   "cause",
+   "control",
+   "grounding"
+  ],
+  "found_met": [
+   "cause",
+   "control",
+   "grounding"
+  ],
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.8,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q2",
+  "topic": "llm",
+  "kind": "vague",
+  "answer": "Because AI is not perfect. You need to write good prompts and warn the users.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q2",
+  "topic": "llm",
+  "kind": "follow_up",
+  "answer": "Because AI is not perfect. You need to write good prompts and warn the users. The deeper reason is that it is optimised for probable words, not true ones. So I'd feed it verified data through retrieval and check that each answer is backed by a source.",
+  "expected_met": [
+   "cause",
+   "control",
+   "grounding"
+  ],
+  "found_met": [
+   "cause",
+   "control",
+   "grounding"
+  ],
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q2",
+  "topic": "llm",
+  "kind": "misconception",
+  "answer": "The model just predicts probable words. But the fix is simple: a temperature of 0 forces it to tell the truth, so in production you set 0 and the problem is solved.",
+  "expected_met": [
+   "cause"
+  ],
+  "found_met": [
+   "cause"
+  ],
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "found_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.4,
+  "score": 0.4,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q3",
+  "topic": "llm",
+  "kind": "strong",
+  "answer": "It's a trick of the app: every request carries the past messages along with the new one. It works until you hit the maximum number of tokens, after which something has to be left out.",
+  "expected_met": [
+   "limit",
+   "resend"
+  ],
+  "found_met": [
+   "limit",
+   "resend"
+  ],
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q3",
+  "topic": "llm",
+  "kind": "vague",
+  "answer": "There's some kind of history somewhere. For the limits, I suppose very long chats work less well.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q3",
+  "topic": "llm",
+  "kind": "follow_up",
+  "answer": "There's some kind of history somewhere. For the limits, I suppose very long chats work less well. The history is sent again by the application with each request. And the number of tokens in the context window caps how much can be sent.",
+  "expected_met": [
+   "limit",
+   "resend"
+  ],
+  "found_met": [
+   "limit",
+   "resend"
+  ],
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q3",
+  "topic": "llm",
+  "kind": "misconception",
+  "answer": "Language models have an internal memory, a bit like us. After five messages it still remembers them by itself, the application has nothing to do. It may forget after a few days.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "found_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q4",
+  "topic": "llm",
+  "kind": "strong",
+  "answer": "Keep a small profile table per user, update it when they express a preference, and slip the useful lines in the system prompt next time. Since it's personal data, add an erase button and a retention period.",
+  "expected_met": [
+   "inject",
+   "privacy",
+   "store"
+  ],
+  "found_met": [
+   "inject",
+   "privacy",
+   "store"
+  ],
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q4",
+  "topic": "llm",
+  "kind": "vague",
+  "answer": "It's mostly a product question, you have to decide what is worth remembering with the designers.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.3,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_q4",
+  "topic": "llm",
+  "kind": "follow_up",
+  "answer": "It's mostly a product question, you have to decide what is worth remembering with the designers. On the technical side, I'd write the preferences to a database and read them back into the prompt at the next visit. The user must agree and be able to delete them.",
+  "expected_met": [
+   "inject",
+   "privacy",
+   "store"
+  ],
+  "found_met": [
+   "inject",
+   "privacy",
+   "store"
+  ],
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.6,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_q4",
+  "topic": "llm",
+  "kind": "misconception",
+  "answer": "Just keep using the same model. Each conversation updates its knowledge of the user, so after a month it will remember the preferences without any storage.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "found_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_e1",
+  "topic": "metrics",
+  "kind": "exercise_right",
+  "answer": "9 out of the 12 that were flagged, that is 75%.",
+  "expected_met": [
+   "value"
+  ],
+  "found_met": [
+   "value"
+  ],
+  "criteria": [
+   "value"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_e1",
+  "topic": "metrics",
+  "kind": "exercise_wrong",
+  "answer": "9 out of 10, so 90%.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "value"
+  ],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "found_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.7,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "metrics_e2",
+  "topic": "metrics",
+  "kind": "exercise_right",
+  "answer": "Zero. The accuracy is high only because the positive cases are rare, so I am not convinced.",
+  "expected_met": [
+   "finds_none",
+   "not_convinced"
+  ],
+  "found_met": [
+   "finds_none",
+   "not_convinced"
+  ],
+  "criteria": [
+   "finds_none",
+   "not_convinced"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "metrics_e2",
+  "topic": "metrics",
+  "kind": "exercise_wrong",
+  "answer": "The accuracy is very high, so yes, it is convincing and it must find nearly all of them.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "finds_none",
+   "not_convinced"
+  ],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "found_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.0,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_e1",
+  "topic": "overfitting",
+  "kind": "exercise_right",
+  "answer": "B will do better on new data, I look at the validation score.",
+  "expected_met": [
+   "choice",
+   "validation"
+  ],
+  "found_met": [
+   "choice",
+   "validation"
+  ],
+  "criteria": [
+   "choice",
+   "validation"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_e1",
+  "topic": "overfitting",
+  "kind": "exercise_wrong",
+  "answer": "A, since it has the highest training score.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "choice",
+   "validation"
+  ],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "found_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_e2",
+  "topic": "overfitting",
+  "kind": "exercise_right",
+  "answer": "The higher penalty gives both the smaller weights and the simpler model.",
+  "expected_met": [
+   "simpler",
+   "smaller"
+  ],
+  "found_met": [
+   "simpler",
+   "smaller"
+  ],
+  "criteria": [
+   "smaller",
+   "simpler"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "overfitting_e2",
+  "topic": "overfitting",
+  "kind": "exercise_wrong",
+  "answer": "The lower penalty gives the simpler model, a high penalty makes the weights grow.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "smaller",
+   "simpler"
+  ],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "found_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_e1",
+  "topic": "leakage",
+  "kind": "exercise_right",
+  "answer": "Only the training rows give the mean. The missing values of the test rows are filled with that training mean.",
+  "expected_met": [
+   "reuse",
+   "train_only"
+  ],
+  "found_met": [
+   "reuse",
+   "train_only"
+  ],
+  "criteria": [
+   "train_only",
+   "reuse"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_e1",
+  "topic": "leakage",
+  "kind": "exercise_wrong",
+  "answer": "The mean of the whole dataset, because more rows give a better mean.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "train_only",
+   "reuse"
+  ],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "found_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "leakage_e2",
+  "topic": "leakage",
+  "kind": "exercise_right",
+  "answer": "I pick the winner on the validation set. The test set is used one single time, for the final score.",
+  "expected_met": [
+   "once",
+   "validation"
+  ],
+  "found_met": [
+   "once",
+   "validation"
+  ],
+  "criteria": [
+   "validation",
+   "once"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "leakage_e2",
+  "topic": "leakage",
+  "kind": "exercise_wrong",
+  "answer": "I look at the test set for each model and the best test score wins.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "validation",
+   "once"
+  ],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "found_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_e1",
+  "topic": "rag",
+  "kind": "exercise_right",
+  "answer": "No change in the weights. The model sees a new document when the search puts it in the prompt.",
+  "expected_met": [
+   "prompt",
+   "unchanged"
+  ],
+  "found_met": [
+   "prompt",
+   "unchanged"
+  ],
+  "criteria": [
+   "unchanged",
+   "prompt"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_e1",
+  "topic": "rag",
+  "kind": "exercise_wrong",
+  "answer": "The model was retrained on the new documents, so the weights changed.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "unchanged",
+   "prompt"
+  ],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "found_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "rag_e2",
+  "topic": "rag",
+  "kind": "exercise_right",
+  "answer": "The scores cannot decide. I would look for the official and most recent document.",
+  "expected_met": [
+   "check",
+   "not_proof"
+  ],
+  "found_met": [
+   "check",
+   "not_proof"
+  ],
+  "criteria": [
+   "not_proof",
+   "check"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.7,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "rag_e2",
+  "topic": "rag",
+  "kind": "exercise_wrong",
+  "answer": "The highest similarity is the correct one, no check is needed.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "not_proof",
+   "check"
+  ],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "found_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_e1",
+  "topic": "llm",
+  "kind": "exercise_right",
+  "answer": "The answers are consistent, but nothing guarantees that they are true.",
+  "expected_met": [
+   "not_true",
+   "repeatable"
+  ],
+  "found_met": [
+   "not_true",
+   "repeatable"
+  ],
+  "criteria": [
+   "repeatable",
+   "not_true"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 0.9,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_e1",
+  "topic": "llm",
+  "kind": "exercise_wrong",
+  "answer": "At temperature 0 the model does not make mistakes, so it guaranteed a correct date.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "repeatable",
+   "not_true"
+  ],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "found_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.1,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ },
+ {
+  "question": "llm_e2",
+  "topic": "llm",
+  "kind": "exercise_right",
+  "answer": "It cannot answer. The application had to include the name or the earlier messages in the second request.",
+  "expected_met": [
+   "cannot",
+   "resend"
+  ],
+  "found_met": [
+   "cannot",
+   "resend"
+  ],
+  "criteria": [
+   "cannot",
+   "resend"
+  ],
+  "expected_misconceptions": [],
+  "found_misconceptions": [],
+  "expected_score": 1.0,
+  "score": 1.0,
+  "simple_score": 1.0,
+  "expected_pass": true,
+  "pass": true,
+  "corrections": []
+ },
+ {
+  "question": "llm_e2",
+  "topic": "llm",
+  "kind": "exercise_wrong",
+  "answer": "The model learned the name in the first call, so it will answer correctly.",
+  "expected_met": [],
+  "found_met": [],
+  "criteria": [
+   "cannot",
+   "resend"
+  ],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "found_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.0,
+  "score": 0.0,
+  "simple_score": 0.2,
+  "expected_pass": false,
+  "pass": false,
+  "corrections": []
+ }
+]
