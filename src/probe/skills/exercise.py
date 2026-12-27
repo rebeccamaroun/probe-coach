@@ -1,4 +1,4 @@
-"""Generates an easier exercise from a template written by the team.
+"""Generates an easier exercise from a checked template.
 
 The template fixes the objective, the numbers and the rubric. The model only changes the setting,
 and the result is rejected if a number or a label is lost.
@@ -56,7 +56,8 @@ class GenerateExercise(Skill[ExerciseInput, Question]):
 
         def check(result: ExerciseText) -> None:
             if numbers_in(result.text) != numbers:
-                raise ValueError(f"use exactly these numbers, in digits: {sorted(numbers)}")
+                expected = ", ".join(f"{number:g}" for number in sorted(numbers))
+                raise ValueError(f"use exactly these numbers, in digits: {expected}")
             if missing := names - _names(result.text):
                 raise ValueError(f"keep these names and terms: {sorted(missing)}")
             if not result.text.strip().endswith("?") or len(result.text.split()) > MAX_WORDS:

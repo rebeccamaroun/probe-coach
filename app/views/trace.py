@@ -40,14 +40,26 @@ table = pd.DataFrame(
             "Type": event.kind,
             "Name": event.name,
             "Status": event.status,
-            "Duration (ms)": event.duration_ms,
+            "ms": event.duration_ms,
             "Reason or problem": event.detail.get("reason") or event.detail.get("error") or "",
         }
         for event in visible
     ]
 )
 choice = st.dataframe(
-    table, hide_index=True, height=380, on_select="rerun", selection_mode="single-row"
+    table,
+    hide_index=True,
+    height=380,
+    on_select="rerun",
+    selection_mode="single-row",
+    column_config={
+        "Step": st.column_config.Column(width=50),
+        "Type": st.column_config.Column(width=70),
+        "Name": st.column_config.Column(width=170),
+        "Status": st.column_config.Column(width=65),
+        "ms": st.column_config.Column(width=45, help="Duration in milliseconds"),
+        "Reason or problem": st.column_config.Column(width="large"),
+    },
 )
 if choice.selection.rows:
     event = visible[choice.selection.rows[0]]

@@ -39,6 +39,9 @@ FAILURE_RATES = (0.1, 0.3, 0.6, 1.0)
 WORKERS = 6
 # The free tier allows 500 calls a day for each model. Development used up the quota of the first,
 # so the test examples were run with a model that had no part in the adjustments.
+# "results/test" keeps the run made with the frozen prompts and rules. It revealed a defect in the
+# guardrail, so the runs made after this correction go to another folder.
+FOLDERS = {"dev": "dev", "test": "test_after_fix"}
 MODELS = {"dev": "gemini-3.5-flash-lite", "test": "gemini-3.1-flash-lite"}
 
 
@@ -194,7 +197,7 @@ def run_candidate(
         "id": candidate.id,
         "split": candidate.split,
         "summary": candidate.summary,
-        "expected": candidate.expected.model_dump(mode="json"),
+        "expected": {key: sorted(ids) for key, ids in candidate.expected.model_dump().items()},
         "questions": [a["question_id"] for a in attempts if a["stage"] != "exercise"],
         "scores": {a["question_id"]: a["grade"] and a["grade"]["score"] for a in attempts},
         "observed": [m for a in attempts if a["grade"] for m in a["grade"]["misconceptions"]],
@@ -345,7 +348,7 @@ def run_failures(
 
 
 def evaluate_retrieval(content: Content) -> dict[str, Any]:
-    """Does the search alone find the note chosen by the team for each misconception?"""
+    """Does the search alone find the note attached to each misconception?"""
     search = NoteSearch(content)
     ranks = {}
     for concept in content.misconceptions.values():
@@ -370,7 +373,7 @@ def write_json(path: Path, data: Any) -> None:
 
 def evaluate(split: str, settings: Settings, provider: Provider) -> dict[str, Any]:
     content = load_content()
-    directory = RESULTS / split
+    directory = RESULTS / FOLDERS[split]
     tracer = Tracer()
     # The grading benchmark is not a session, so it has no call budget.
     limits = settings.limits.model_copy(update={"llm_calls": 100_000, "llm_attempts": 5})

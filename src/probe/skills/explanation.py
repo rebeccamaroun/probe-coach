@@ -54,7 +54,7 @@ class ExplainConcept(Skill[ExplainInput, Explanation]):
             topic=concept.topic,
             limit=3,
         ).hits
-        # The section chosen by the team always comes first, the search adds one more.
+        # The section attached to the misconception comes first, the search adds one more.
         extra = next(hit for hit in hits if hit.id != main_note.id)
         sources = {main_note.id: main_note.text, extra.id: extra.text}
         allowed_numbers = numbers_in(" ".join([*sources.values(), data.answer]))

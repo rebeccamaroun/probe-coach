@@ -31,18 +31,18 @@ def topic_bars(values: dict[str, float], threshold: float, threshold_label: str)
             orientation="h",
             width=0.42,
             marker={"color": BLUE, "cornerradius": 4},
-            text=[f"{value}%" for value in percents],
-            textposition="outside",
-            cliponaxis=False,
             hovertemplate="%{y}: %{x}%<extra></extra>",
         )
     )
+    # The values stay in their own column, so that the reference line never crosses them.
+    for name, value in zip(names, percents, strict=True):
+        figure.add_annotation(x=103, y=name, text=f"{value}%", showarrow=False, xanchor="left")
     figure.add_vline(x=100 * threshold, line={"color": MUTED, "width": 1.5, "dash": "6px,4px"})
     figure.add_annotation(
         x=100 * threshold, y=1, yref="paper", yanchor="bottom", showarrow=False,
         text=f"{threshold_label} {100 * threshold:.0f}%", font={"color": MUTED, "size": 12},
     )  # fmt: skip
-    figure.update_xaxes(range=[0, 108], tickvals=[0, 25, 50, 75, 100], ticksuffix="%",
+    figure.update_xaxes(range=[0, 120], tickvals=[0, 25, 50, 75, 100], ticksuffix="%",
                         gridcolor=GRID, zeroline=False, tickfont={"color": MUTED})  # fmt: skip
     figure.update_yaxes(showgrid=False, ticksuffix="  ")
     _finish(figure, 60 + 44 * len(names))

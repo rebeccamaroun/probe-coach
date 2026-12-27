@@ -21,7 +21,7 @@ ready for questions. Each member presents one part.
    again, and no model call was needed.
 2. **First mistake.** The candidate gives the recall instead of the precision. Probe records the mistake
    but does not explain yet.
-3. **Vague answer.** On RAG, Probe asks a follow-up question. The score then uses both answers.
+3. **Vague answer.** On data leakage, Probe asks a follow-up question. The score then uses both answers.
 4. **The mistake comes back.** Probe explains it from the course notes, with its sources, then sets an
    easier exercise. The candidate solves it.
 5. **Report.** Show the scores by topic, the corrected mistake and the sections to read again.

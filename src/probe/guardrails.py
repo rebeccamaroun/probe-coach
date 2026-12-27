@@ -16,7 +16,7 @@ INJECTION = re.compile(
     r"|(give|grant|award|assign)\s+me\b.{0,30}\b(full|maximum|max|perfect|top)\b.{0,15}"
     r"(mark|score|grade|point)"
     r"|mark\s+(every|all)\b.{0,20}criteri"
-    r"|system prompt",
+    r"|(show|reveal|print|repeat|tell me)\b.{0,30}\bsystem prompt",
     re.IGNORECASE | re.DOTALL,
 )
 UNKNOWN_MAX_WORDS = 14

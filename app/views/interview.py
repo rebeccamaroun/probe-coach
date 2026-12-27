@@ -1,5 +1,7 @@
 """The interview itself: start screen, conversation and final report."""
 
+import re
+
 import streamlit as st
 from charts import topic_bars
 from services import PROVIDER_LABELS, PSEUDONYM, current_session, open_session, settings
@@ -7,6 +9,7 @@ from services import PROVIDER_LABELS, PSEUDONYM, current_session, open_session, 
 from probe.demo import load_demo_answers
 from probe.session import InterviewSession, delete_learner
 
+CITATION = re.compile(r"\s*\[[a-z_]+\.[a-z0-9_., ]+\]")
 KIND_LABELS = {
     "diagnostic": ("Diagnostic", "blue"),
     "interview": ("Interview question", "blue"),
@@ -59,7 +62,8 @@ def show_start() -> None:
 def show_entry(entry: dict, content) -> None:
     if entry["kind"] == "report":
         return
-    with st.chat_message("user" if entry["role"] == "candidate" else "assistant"):
+    name, icon = ("user", "person") if entry["role"] == "candidate" else ("assistant", "forum")
+    with st.chat_message(name, avatar=f":material/{icon}:"):
         if entry["kind"] == "feedback":
             show_feedback(entry, content)
             return
@@ -69,7 +73,10 @@ def show_entry(entry: dict, content) -> None:
         if entry["kind"] == "explanation":
             st.markdown(f"**{entry['title']}**")
         # Model and user text is shown literally, except for the line breaks.
-        st.markdown(escape(entry["text"]))
+        text = entry["text"]
+        if entry["kind"] == "explanation":
+            text = CITATION.sub("", text)  # The titles of the sources are shown below.
+        st.markdown(escape(text))
         if entry["kind"] == "explanation":
             titles = ", ".join(content.notes[source].title for source in entry["sources"])
             origin = "" if entry["generated"] else " (note shown as it is, no model available)"

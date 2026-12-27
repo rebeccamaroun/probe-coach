@@ -132,7 +132,7 @@
   "llm_calls_mean": 17.4,
   "llm_calls_max": 34,
   "input_tokens_mean": 8357,
-  "output_tokens_mean": 1997,
+  "output_tokens_mean": 1998,
   "invalid_outputs_repaired": 1,
   "fallbacks": 0,
   "ungraded_answers": 0

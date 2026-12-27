@@ -53,7 +53,7 @@ Four ideas shape the code:
 2. **Numbers come from a calculator.** Expected values, comparisons and scores never come from the
    model.
 3. **Everything generated has a check and a fallback.** An explanation must cite the course notes. An
-   exercise must keep the numbers of its template. Otherwise Probe shows the text written by the team.
+   exercise must keep the numbers of its template. Otherwise Probe shows a text prepared in advance.
 4. **Every step leaves a trace.** Decisions, tool calls, model calls and incidents are visible in the
    app and saved as JSON Lines.
 
@@ -71,6 +71,8 @@ Four ideas shape the code:
 | `app/` | Streamlit app |
 | `evaluation/` | Annotated answers, simulated candidates, baselines, results and traces |
 | `notebooks/` | Guided demonstration and analysis of the results |
+| `report/` | Report, figures and demonstration script |
+| `slides/` | Presentation |
 | `tests/` | Automated tests, which need no key and no network |
 
 ## Tests and evaluation
@@ -82,7 +84,23 @@ uv run python -m evaluation.run --live   # calls the model for the answers not r
 ```
 
 The evaluation uses 24 simulated candidates (8 for development, 16 for test) and 250 annotated answers
-(125 for each split). Results are in `evaluation/results/`, one folder for each split.
+(125 for each split). Each folder of `evaluation/results/` holds the raw outputs, the traces and the
+metrics of one run:
+
+| Folder | Version of the code |
+|---|---|
+| `dev` | Development examples, used to adjust prompts and rules |
+| `test` | Test examples with the frozen version. These are the results to quote |
+| `test_after_fix` | The same test examples after the correction of a guardrail that blocked good answers |
+
+Main results on the test examples:
+
+| Measure | Probe | Reference |
+|---|---|---|
+| Correct pass or fail decisions | 124 of 125 | 112 of 125 (simple prompt) |
+| Weak topics found (F1) | 0.92 | 0.61 (fixed list) |
+| Interview questions on weak topics | 62% | 24% (fixed list) |
+| Candidates with exactly the expected explanations | 15 of 16 | not applicable |
 
 To add a question, edit the file of its topic in `data/questions/`, then add its annotated answers in
 `evaluation/answers/`. The content is validated when it is loaded.

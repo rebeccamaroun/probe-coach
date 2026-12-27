@@ -59,7 +59,7 @@
    "to_revise": [],
    "reading": [],
    "ungraded": 0,
-   "coach_note": "Thank you for the session today. Your strong understanding of classification metrics is a clear asset for your profile. Keep building on this great foundation by exploring advanced concepts in machine learning. You are making steady progress and you should maintain this focused approach as you continue preparing for future challenges."
+   "coach_note": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
   },
   "transcript": [
    {
@@ -489,13 +489,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for the session today. Your strong understanding of classification metrics is a clear asset for your profile. Keep building on this great foundation by exploring advanced concepts in machine learning. You are making steady progress and you should maintain this focused approach as you continue preparing for future challenges."
+    "text": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
    }
   ],
   "llm_calls": 12,
   "llm_errors": {},
   "input_tokens": 6424,
-  "output_tokens": 1585,
+  "output_tokens": 1587,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -1739,7 +1739,7 @@
    "to_revise": [],
    "reading": [],
    "ungraded": 0,
-   "coach_note": "Thank you for the session today. Your command of language model fundamentals is a clear strength that will serve you well. Since you have no weak areas to address, your first priority is to maintain this strong knowledge base and continue exploring advanced machine learning concepts with confidence."
+   "coach_note": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
   },
   "transcript": [
    {
@@ -2280,13 +2280,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for the session today. Your command of language model fundamentals is a clear strength that will serve you well. Since you have no weak areas to address, your first priority is to maintain this strong knowledge base and continue exploring advanced machine learning concepts with confidence."
+    "text": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
    }
   ],
   "llm_calls": 34,
   "llm_errors": {},
   "input_tokens": 15221,
-  "output_tokens": 2790,
+  "output_tokens": 2799,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -3358,12 +3358,12 @@
     "overfitting"
    ],
    "remediate": [
-    "tuning_on_test",
-    "train_score_trust"
+    "train_score_trust",
+    "tuning_on_test"
    ],
    "recovered": [
-    "tuning_on_test",
-    "train_score_trust"
+    "train_score_trust",
+    "tuning_on_test"
    ]
   },
   "questions": [
