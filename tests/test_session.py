@@ -26,6 +26,7 @@ def test_perfect_candidate_gets_no_explanation(session):
     assert "follow_up" not in kinds(session)
     assert session.report.overall == 1
     assert session.report.gaps == []
+    assert session.report.coach_note == "You covered every expected point on the questions asked."
 
 
 def test_repeated_mistake_is_explained_practised_and_recovered(session):
@@ -41,6 +42,12 @@ def test_repeated_mistake_is_explained_practised_and_recovered(session):
     assert kinds(session).count("explanation") == 1
     assert kinds(session).count("exercise") == 1
     assert session.report.recovered == [concept]
+    note = session.report.coach_note
+    assert note.startswith(
+        "You corrected this during the interview: swapping precision and recall."
+    )
+    lowest = min((a for a in session.state["attempts"]), key=lambda a: a["grade"]["score"])
+    assert lowest["question"] in note
     position = kinds(session).index("explanation")
     assert kinds(session)[position + 1] == "exercise"
 
@@ -82,6 +89,7 @@ def test_interview_survives_a_model_that_never_answers(settings):
         session.answer("A normal answer about the subject.")
     assert session.report.ungraded == 11
     assert session.report.topics == {}
+    assert session.report.coach_note.startswith("No answer could be graded")
     assert session.profile.concepts == {}
 
 

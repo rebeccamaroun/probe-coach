@@ -1,26 +1,15 @@
-"""Writes the final report. Figures and lists are computed, only the short note is generated."""
+"""Writes the final report. Everything in it comes from the grades, so no model is needed."""
 
 from pydantic import BaseModel
 
-from probe.guardrails import numbers_in
-from probe.llm.client import LLMUnavailable
+from probe.content import Content
 from probe.schemas import Attempt, ConceptStatus, LearnerProfile, Report
 from probe.skills.base import Skill, SkillContext
-
-SYSTEM = """You are an interview coach. Write a short closing note to the candidate.
-- Use 40 to 70 words, a direct and encouraging tone, and address the candidate as "you".
-- Rely only on the facts provided. Name one strength if there is one, then the first priority.
-- Do not use dashes as punctuation.
-- Write no number, no score and no promise about real interviews."""
 
 
 class ReportInput(BaseModel):
     profile: LearnerProfile
     attempts: list[Attempt]
-
-
-class CoachNote(BaseModel):
-    text: str
 
 
 class WriteReport(Skill[ReportInput, Report]):
@@ -67,30 +56,28 @@ class WriteReport(Skill[ReportInput, Report]):
             ungraded=sum(a.grade is None for a in data.attempts),
             coach_note="",
         )
-        return report.model_copy(update={"coach_note": self._note(report, context)})
+        note = coach_note(report, data.attempts, content)
+        return report.model_copy(update={"coach_note": note})
 
-    def _note(self, report: Report, context: SkillContext) -> str:
-        titles, concepts = context.content.topics, context.content.misconceptions
-        facts = {
-            "Strong topics": [titles[t] for t in report.strengths],
-            "Topics to work on, weakest first": [titles[t] for t in report.gaps],
-            "Mistakes corrected in this session": [concepts[c].label for c in report.recovered],
-            "Mistakes still to revise": [concepts[c].label for c in report.to_revise],
-        }
 
-        def check(result: CoachNote) -> None:
-            if numbers_in(result.text):
-                raise ValueError("do not write any number")
-            if len(result.text.split()) > 95:
-                raise ValueError("use at most 70 words")
-
-        prompt = "\n".join(f"{key}: {'; '.join(value) or 'none'}" for key, value in facts.items())
-        try:
-            return context.llm.generate(
-                self.name, system=SYSTEM, prompt=prompt, output=CoachNote, check=check
-            ).text
-        except LLMUnavailable as error:
-            context.tracer.record("node", self.name, status="fallback", reason=str(error))
-            if report.gaps:
-                return f"Start your revision with this topic: {titles[report.gaps[0]]}."
-            return "You covered the expected points on every topic of this session."
+def coach_note(report: Report, attempts: list[Attempt], content: Content) -> str:
+    """Say what was corrected, then name the one answer to work on first."""
+    if not report.topics:
+        return "No answer could be graded, so there is no result for this interview."
+    parts = []
+    if report.recovered:
+        labels = [content.misconceptions[concept].label for concept in report.recovered]
+        corrected = " and ".join(label[0].lower() + label[1:] for label in labels)
+        parts.append(f"You corrected this during the interview: {corrected}.")
+    graded = [a for a in attempts if a.grade and a.stage != "exercise"]
+    weakest = min(graded, key=lambda attempt: attempt.grade.score)
+    if weakest.grade.score == 1:
+        parts.append("You covered every expected point on the questions asked.")
+    else:
+        parts.append(
+            f"Your lowest score was {weakest.grade.score:.0%}, on this question: "
+            f"\u201c{weakest.question}\u201d"
+        )
+        first = "Read the notes below, then answer" if report.reading else "Answer"
+        parts.append(f"{first} it again out loud.")
+    return " ".join(parts)
