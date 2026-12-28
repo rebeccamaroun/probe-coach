@@ -17,19 +17,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from evaluation.baselines import (
-    fixed_sequence,
-    grade_simply,
-    grade_with_rubric_prompt,
-    run_fixed_list,
-)
-from evaluation.dataset import (
-    AnnotatedAnswer,
-    Candidate,
-    annotated_answers,
-    load_candidates,
-    partial_answers,
-)
+from evaluation.baselines import fixed_sequence, grade_simply, run_fixed_list
+from evaluation.dataset import AnnotatedAnswer, Candidate, annotated_answers, load_candidates
 from evaluation.metrics import bootstrap_interval, cohen_kappa, precision_recall_f1, rate
 from evaluation.simulate import play
 from probe.calculator import RubricItem, ScoreInput, rubric_score
@@ -109,7 +98,7 @@ def expected_score(item: AnnotatedAnswer, settings: Settings) -> float:
 def grade_answers(
     items: list[AnnotatedAnswer], context: SkillContext, *, compare: bool
 ) -> list[dict[str, Any]]:
-    """Grade each annotated answer, and also with the two single prompts when `compare` is set."""
+    """Grade each annotated answer, and also with the simple prompt when `compare` is set."""
     skills = build_skills(context)
     threshold = context.settings.policy.pass_score
 
@@ -135,7 +124,6 @@ def grade_answers(
             "expected_score": expected,
             "score": grade.score,
             "simple_score": grade_simply(item, context.llm) if compare else None,
-            "rubric_score": grade_with_rubric_prompt(item, context.llm) if compare else None,
             "expected_pass": expected >= threshold,
             "pass": grade.score >= threshold,
             "corrections": grade.corrections,
@@ -183,11 +171,11 @@ def summarise_grading(rows: list[dict[str, Any]], settings: Settings) -> dict[st
         ),
         "quotes_rejected": sum(len(r["corrections"]) for r in rows),
         "probe": verdicts(lambda r: r["pass"]),
-    } | {
-        system: verdicts(lambda r, key=key: r[key] >= threshold)
-        for system, key in (("simple_prompt", "simple_score"), ("rubric_prompt", "rubric_score"))
-        if all(r[key] is not None for r in rows)
-    }
+    } | (
+        {"simple_prompt": verdicts(lambda r: r["simple_score"] >= threshold)}
+        if all(r["simple_score"] is not None for r in rows)
+        else {}
+    )
 
 
 # Simulated interviews ---------------------------------------------------------------------------
@@ -385,18 +373,15 @@ def write_json(path: Path, data: Any) -> None:
 
 def evaluate(split: str, settings: Settings, provider: Provider) -> dict[str, Any]:
     content = load_content()
-    directory, test = RESULTS / FOLDERS[split], split == "test"
+    directory = RESULTS / FOLDERS[split]
     tracer = Tracer()
     # The grading benchmark is not a session, so it has no call budget.
     limits = settings.limits.model_copy(update={"llm_calls": 100_000, "llm_attempts": 5})
     context = SkillContext(
         LLMClient(provider, limits, tracer), build_tools(content), content, tracer, settings
     )
-    grading = grade_answers(annotated_answers(content, split), context, compare=test)
+    grading = grade_answers(annotated_answers(content, split), context, compare=split == "test")
     write_json(directory / "grading.json", grading)
-    partial = grade_answers(partial_answers(content), context, compare=True) if test else []
-    if partial:
-        write_json(directory / "grading_partial.json", partial)
     candidates = [c for c in load_candidates() if c.split == split]
     skills = build_skills(context)
     fixed_grades = in_parallel(lambda c: run_fixed_list(c, content, skills, settings), candidates)
@@ -412,7 +397,6 @@ def evaluate(split: str, settings: Settings, provider: Provider) -> dict[str, An
         "split": split,
         "fixed_list": fixed_sequence(content, settings.limits.interview_questions),
         "grading": summarise_grading(grading, settings),
-        "grading_partial": summarise_grading(partial, settings) if partial else None,
         "interviews": summarise_interviews(rows, fixed, settings, content),
         "failures": run_failures(candidates, settings, provider, content),
         "retrieval": evaluate_retrieval(content),
