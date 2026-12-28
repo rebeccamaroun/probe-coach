@@ -1,0 +1,119 @@
+order: 1
+topic: metrics
+title: Classification metrics
+questions:
+  - id: metrics_d1
+    stage: diagnostic
+    difficulty: 2
+    objective: Compute precision and explain why accuracy misleads on rare classes.
+    text: >-
+      A fraud model is tested on 1,000 transactions, 20 of them fraudulent. It raises 25 alerts and
+      10 of these are real frauds. What is its precision, and is its accuracy of 97.5% good news?
+    probes: [precision_recall_swap, accuracy_is_enough]
+    criteria:
+      - {id: value, weight: 2, description: "Gives the precision as 10/25, 0.4 or 40%.", follow_up: "Can you give me the exact precision and the counts you used?"}
+      - {id: denominator, weight: 1, description: "Explains that precision is computed over the alerts raised by the model.", follow_up: "Which transactions go in the denominator of precision?"}
+      - {id: baseline, weight: 2, description: "Says that the accuracy is not convincing because frauds are rare or because a model that never raises an alert would score 98%.", follow_up: "What accuracy would a model that never raises an alert get here?"}
+    reference: >-
+      Precision is 10/25 = 40%, computed over the 25 alerts. The accuracy is not good news: with 2% of
+      frauds, a model that never raises an alert already reaches 98%.
+    numeric:
+      criterion: value
+      tool: classification_metrics
+      inputs: {tp: 10, fp: 15, fn: 10, tn: 965}
+      field: precision
+      traps: {recall: precision_recall_swap}
+  - id: metrics_q1
+    stage: interview
+    difficulty: 1
+    objective: Define precision and recall and separate them clearly.
+    text: How would you explain the difference between precision and recall to a product manager?
+    probes: [precision_recall_swap]
+    criteria:
+      - {id: precision, weight: 2, description: "Explains precision as the share of flagged items that are really positive.", follow_up: "Take only the items the model flagged: what does precision tell us about them?"}
+      - {id: recall, weight: 2, description: "Explains recall as the share of real positives that the model finds.", follow_up: "And how would you describe recall in the same way?"}
+      - {id: example, weight: 1, description: "Illustrates the difference with a concrete example or use case.", follow_up: "Could you illustrate this with a concrete product?"}
+    reference: >-
+      Precision is the share of flagged items that are really positive. Recall is the share of real
+      positives that we found. For a spam filter, precision protects legitimate emails and recall
+      measures how much spam is caught.
+  - id: metrics_q2
+    stage: interview
+    difficulty: 2
+    objective: Compute recall from the four outcomes.
+    text: >-
+      A screening test examines 200 patients, 40 of whom are ill. It flags 50 patients, including 30 who
+      are ill. What is the recall, and what does it mean for the patients?
+    probes: [precision_recall_swap]
+    criteria:
+      - {id: value, weight: 2, description: "Gives the recall as 30/40, 0.75 or 75%.", follow_up: "Which exact value do you get for the recall?"}
+      - {id: meaning, weight: 2, description: "Interprets the result as the share of ill patients detected, or says that 10 ill patients (25%) are missed.", follow_up: "What happens to the ill patients who are not counted in that figure?"}
+    reference: Recall is 30/40 = 75%. The test detects three out of four ill patients and misses 10 of them.
+    numeric:
+      criterion: value
+      tool: classification_metrics
+      inputs: {tp: 30, fp: 20, fn: 10, tn: 140}
+      field: recall
+      traps: {precision: precision_recall_swap}
+  - id: metrics_q3
+    stage: interview
+    difficulty: 2
+    objective: Choose a metric suited to an imbalanced problem.
+    text: >-
+      A colleague announces a churn model with 95% accuracy. Only 5% of the customers leave. What do you
+      tell them?
+    probes: [accuracy_is_enough]
+    criteria:
+      - {id: baseline, weight: 2, description: "Says that always predicting that nobody leaves also gives about 95% accuracy.", follow_up: "What score would a model get if it predicted that nobody ever leaves?"}
+      - {id: metric, weight: 2, description: "Recommends precision, recall, F1 or a precision-recall curve on the customers who leave.", follow_up: "Which metric would you ask for instead?"}
+    reference: >-
+      Predicting that nobody leaves already gives 95%. I would ask for the precision and recall on the
+      customers who leave, or the precision-recall curve.
+  - id: metrics_q4
+    stage: interview
+    difficulty: 3
+    objective: Link the choice of a metric and a threshold to the cost of errors.
+    text: >-
+      You detect a rare defect on a production line, and a missed defect is very expensive. How do you
+      evaluate the model and set its decision threshold?
+    probes: [accuracy_is_enough]
+    criteria:
+      - {id: recall_priority, weight: 2, description: "Prioritises recall on the defect class because missed defects are expensive.", follow_up: "Which type of error matters most here, and which metric captures it?"}
+      - {id: threshold, weight: 2, description: "Lowers the decision threshold, or chooses it from the cost of errors, to miss fewer defects.", follow_up: "In which direction would you move the threshold?"}
+      - {id: tradeoff, weight: 1, description: "Mentions the price to pay: more false alarms or a lower precision.", follow_up: "What do you lose when you do that?"}
+    reference: >-
+      I prioritise recall on the defect class and lower the threshold until the expected cost is minimal
+      on validation data. The price is more false alarms, so I also track precision.
+exercises:
+  - id: metrics_e1
+    misconception: precision_recall_swap
+    difficulty: 1
+    objective: Pick the right denominator for precision.
+    template: >-
+      A filter flags emails as spam. Among the emails it flags, {tp} are really spam and {fp} are
+      legitimate. It also misses {fn} spam emails. What is its precision?
+    variants:
+      - {tp: 8, fp: 2, fn: 8}
+      - {tp: 9, fp: 3, fn: 1}
+    criteria:
+      - {id: value, weight: 1, description: "Gives the correct precision.", follow_up: "Which emails belong in the denominator?"}
+    reference: Divide the spam emails that were flagged by all the emails that were flagged.
+    numeric:
+      criterion: value
+      tool: classification_metrics
+      field: precision
+      traps: {recall: precision_recall_swap}
+  - id: metrics_e2
+    misconception: accuracy_is_enough
+    difficulty: 1
+    objective: Compare a model with a trivial baseline.
+    template: >-
+      In a dataset of {total} machines, {positive} are faulty. A lazy model answers "not faulty" for every
+      machine. How many faulty machines does it find, and should its high accuracy convince you?
+    variants:
+      - {total: 100, positive: 4}
+      - {total: 500, positive: 10}
+    criteria:
+      - {id: finds_none, weight: 1, description: "Says that the lazy model finds no faulty machine.", follow_up: "How many faulty machines does it find?"}
+      - {id: not_convinced, weight: 1, description: "Concludes that the high accuracy should not convince us.", follow_up: "So is this accuracy convincing?"}
+    reference: It finds none of them, so its high accuracy says nothing about its usefulness.

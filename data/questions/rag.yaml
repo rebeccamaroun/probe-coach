@@ -1,0 +1,106 @@
+order: 4
+topic: rag
+title: Retrieval-augmented generation
+questions:
+  - id: rag_d1
+    stage: diagnostic
+    difficulty: 2
+    objective: Describe the RAG pipeline and its limits.
+    text: >-
+      Describe what happens in a RAG system between the user's question and the answer. Does the language
+      model learn from the documents, and can we trust whatever is retrieved?
+    probes: [rag_is_training, similarity_is_truth]
+    criteria:
+      - {id: pipeline, weight: 2, description: "Describes the retrieval of passages close to the question and their insertion in the prompt.", follow_up: "What happens to the question first, and where do the documents go?"}
+      - {id: no_training, weight: 2, description: "Says that the model does not learn: its weights do not change.", follow_up: "What happens to the weights of the model?"}
+      - {id: check, weight: 1, description: "Says that retrieved passages can be irrelevant or wrong and must be checked.", follow_up: "Can the retrieved passages be misleading?"}
+    reference: >-
+      The question is embedded, the closest passages are retrieved and added to the prompt, and the model
+      answers from them. Its weights do not change. Passages can be irrelevant or wrong, so we check them.
+  - id: rag_q1
+    stage: interview
+    difficulty: 1
+    objective: Distinguish RAG from fine-tuning.
+    text: What is the difference between RAG and fine-tuning?
+    probes: [rag_is_training]
+    criteria:
+      - {id: rag, weight: 2, description: "Says that RAG adds retrieved documents to the prompt without changing the model.", follow_up: "What does RAG change exactly?"}
+      - {id: finetuning, weight: 2, description: "Says that fine-tuning continues training and updates the weights.", follow_up: "And what does fine-tuning change?"}
+      - {id: usage, weight: 1, description: "Gives a suitable use for at least one of them, such as changing facts for RAG or style and format for fine-tuning.", follow_up: "When would you prefer one over the other?"}
+    reference: >-
+      RAG adds retrieved documents to the prompt and leaves the model unchanged. Fine-tuning continues
+      training and updates the weights. RAG suits changing facts, fine-tuning suits style or format.
+  - id: rag_q2
+    stage: interview
+    difficulty: 2
+    objective: Update the knowledge of a RAG system.
+    text: >-
+      Your company updates its internal policies every week. How do you keep a RAG assistant up to date, and
+      what does it cost in terms of training?
+    probes: [rag_is_training]
+    criteria:
+      - {id: index, weight: 2, description: "Updates the document index: adds or re-embeds the new versions of the documents.", follow_up: "Which component do you update each week?"}
+      - {id: no_training, weight: 2, description: "Says that no training of the language model is needed.", follow_up: "Do you need to train anything?"}
+      - {id: stale, weight: 1, description: "Removes or filters the outdated versions of the documents.", follow_up: "What do you do with last week's version?"}
+    reference: >-
+      I re-embed the changed documents in the index and remove the outdated versions. No training of the
+      language model is needed.
+  - id: rag_q3
+    stage: interview
+    difficulty: 2
+    objective: Interpret a similarity score correctly.
+    text: >-
+      A chunk is retrieved with a cosine similarity of 0.92. Can the assistant safely use it to answer?
+      What would you check?
+    probes: [similarity_is_truth]
+    criteria:
+      - {id: meaning, weight: 2, description: "Says that similarity measures closeness of topic or meaning, not whether the content is true or answers the question.", follow_up: "What does this 0.92 really measure?"}
+      - {id: check, weight: 2, description: "Proposes a check, such as a reranker, a relevance grader, source and date verification, or citation verification.", follow_up: "How would you verify the chunk before using it?"}
+    reference: >-
+      Not blindly. The score says that the texts are about similar things, not that the chunk is true or
+      answers the question. I would check its relevance with a reranker, its source and its date.
+  - id: rag_q4
+    stage: interview
+    difficulty: 3
+    objective: Diagnose a wrong RAG answer by separating retrieval from generation.
+    text: >-
+      Your RAG assistant gives a wrong answer although the retrieved chunks have high similarity scores. How
+      do you find the cause?
+    probes: [similarity_is_truth]
+    criteria:
+      - {id: retrieval, weight: 2, description: "Checks whether the retrieved chunks actually contain the right information, whatever their similarity scores.", follow_up: "What do you look for in the retrieved chunks?"}
+      - {id: generation, weight: 2, description: "Checks separately whether the generated answer is faithful to the retrieved chunks.", follow_up: "Suppose the chunks are right: what do you check next?"}
+      - {id: dataset, weight: 1, description: "Measures the problem on a set of annotated questions, for example with recall at k.", follow_up: "How would you know whether this is an isolated case?"}
+    reference: >-
+      I read the chunks to see whether they contain the answer, because high similarity does not prove it.
+      If they do, I check that the answer is faithful to them. I then measure both halves on annotated
+      questions.
+exercises:
+  - id: rag_e1
+    misconception: rag_is_training
+    difficulty: 1
+    objective: Locate where the new knowledge lives in a RAG system.
+    template: >-
+      A RAG assistant uses {docs} documents. You add {new} new ones to its index. Have the weights of the
+      language model changed, and how will the model see the new documents?
+    variants:
+      - {docs: 200, new: 5}
+      - {docs: 1000, new: 30}
+    criteria:
+      - {id: unchanged, weight: 1, description: "Says that the weights have not changed.", follow_up: "Did the weights change?"}
+      - {id: prompt, weight: 1, description: "Says that the new documents reach the model through the prompt when they are retrieved.", follow_up: "How do the documents reach the model?"}
+    reference: The weights have not changed. The model sees a new document when it is retrieved and added to the prompt.
+  - id: rag_e2
+    misconception: similarity_is_truth
+    difficulty: 1
+    objective: Separate topic similarity from truth.
+    template: >-
+      Two chunks score {a} and {b} in similarity with a question about refunds. One says that refunds take
+      {x} days and the other says {y} days. Do the scores tell you which one is true? What would you check?
+    variants:
+      - {a: 0.91, b: 0.89, x: 14, y: 30}
+      - {a: 0.88, b: 0.85, x: 7, y: 21}
+    criteria:
+      - {id: not_proof, weight: 1, description: "Says that the scores do not tell which chunk is true.", follow_up: "Do the scores settle the question?"}
+      - {id: check, weight: 1, description: "Proposes to check the source, the date or the official document.", follow_up: "How would you decide between them?"}
+    reference: No. Both chunks are about refunds. Check the source and the date of each document.

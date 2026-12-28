@@ -1,0 +1,67 @@
+leakage_d1:
+  dev:
+    strong: {met: all, text: "First I split into training, validation and test. I fit the scaler on the training part only and apply it to the others. I tune the hyperparameters on validation, and I use the test set once at the end for the final score."}
+    vague: {met: [], text: "I would follow the usual pipeline: prepare the data, train the model, optimise it and then evaluate it."}
+    reply: {met: all, text: "In detail: I split first and compute the scaling on the training rows only. I compare hyperparameters with cross-validation. The test set is opened a single time for the final score."}
+    wrong:
+      preprocess_before_split: {met: [tune_validation, test_last], text: "I scale the whole dataset first so that everything has the same mean, then I split it. I tune with the validation set and I keep the test set for the final score only."}
+      tuning_on_test: {met: [split_first], text: "I split, I fit the scaler on the training set, then I try different hyperparameters and keep those that give the best score on the test set. That best score is what I report."}
+  test:
+    strong: {met: all, text: "Split before anything else. The scaler learns its mean and variance from the training rows. Hyperparameters go through a 5-fold cross-validation on training data. Test comes last, one shot, and that's the number I report."}
+    vague: {met: [], text: "Scaling, tuning, scoring, more or less in that order. Each step has its data."}
+    reply: {met: all, text: "To be exact, I separate the sets first and fit the scaler on train only. Tuning is done on a validation set. The test set is touched once, for the final figure."}
+    wrong:
+      preprocess_before_split: {met: [tune_validation, test_last], text: "Step one, standardise all the rows together, it's cleaner that way. Step two, split. Step three, tune on validation. Step four, one final measure on test."}
+      tuning_on_test: {met: [split_first], text: "I cut the data in train and test, scale using the training statistics, and then run my grid search by looking at the test accuracy until I get the best configuration."}
+leakage_q1:
+  dev:
+    strong: {met: all, text: "If the scaler sees the test rows, information about the test set leaks into training and the score becomes too optimistic. So I fit it on training data and use the same fitted scaler to transform the test set."}
+    vague: {met: [], text: "Because it is the good practice in machine learning, the test set has to be treated separately."}
+    reply: {met: all, text: "Otherwise the mean of the test rows influences training, which is leakage. I transform the test set with the parameters learned on the training set."}
+    wrong:
+      preprocess_before_split: {met: [], text: "I do not think it matters. It is even better to fit the scaler on all the data, training and test together, because the mean is more accurate."}
+  test:
+    strong: {met: all, text: "The test set plays the role of future data. Using its mean would be peeking, and the evaluation would look better than reality. You keep the training mean and std and apply them as they are to the test rows."}
+    vague: {met: [], text: "The training set is where the learning happens, so the scaler goes there. For the test set you do the needful."}
+    reply: {met: all, text: "If you include test rows, you leak information and the evaluation is biased. For the test rows you reuse the scaler already fitted on training."}
+    wrong:
+      preprocess_before_split: {met: [], text: "Honestly you should fit it on the complete dataset before splitting, so that train and test are on exactly the same scale. Otherwise the test set would be scaled badly."}
+leakage_q2:
+  dev:
+    strong: {met: all, text: "The 20 features were chosen with all the rows, including those used later for validation, so the score is biased. The selection must be done again inside each fold, on its training part, with a pipeline for example."}
+    vague: {met: [], text: "An excellent score is suspicious. Maybe there are too many features compared with the number of rows."}
+    reply: {met: all, text: "The selection looked at the whole dataset, so the validation folds were already used. I would put the selection in a pipeline, so that it is refitted in each fold."}
+    wrong:
+      preprocess_before_split: {met: [], text: "Nothing is wrong. Selecting the features on the full dataset first is the normal order, because you need all the rows to find the best ones. Then the cross-validation confirms the result."}
+  test:
+    strong: {met: all, text: "The selection step already peeked at the rows that will serve as validation. With 5,000 candidates some will correlate by luck. Fix: select features within every fold, using only that fold's training rows."}
+    vague: {met: [], text: "Maybe the number 20 is arbitrary. I would try with 10 or 50 features to see if the result is stable."}
+    reply: {met: all, text: "All rows were used to pick the features, validation rows included, so there is leakage. The selection has to happen inside the cross-validation loop."}
+    wrong:
+      preprocess_before_split: {met: [], text: "I see no problem: feature selection is preprocessing, so it is done once on the entire dataset before any split. The score can be trusted."}
+leakage_q3:
+  dev:
+    strong: {met: all, text: "No, the test set was used to pick the winner, so its score is too optimistic. I would choose the configuration with cross-validation and keep a test set that nobody touches for the final figure."}
+    vague: {met: [], text: "I would add a confidence interval and explain the conditions of the experiment."}
+    reply: {met: all, text: "Since the test set decided which model won, the score is biased upwards. A validation set should do the selection, and a clean test set should give the final score."}
+    wrong:
+      tuning_on_test: {met: [], text: "Yes, of course. The test set is there to find the best configuration, and the best test score is exactly the performance of the model."}
+  test:
+    strong: {met: all, text: "Not honestly. With 30 tries, one of them gets lucky on that sample, so the number is inflated. Selection belongs on a validation set, and the publishable score comes from data left alone until the end."}
+    vague: {met: [], text: "It depends on the journal or the client, some ask for more information than a single score."}
+    reply: {met: all, text: "The issue is that the test set was used to select, so the figure is optimistic. I'd redo the choice on validation data and score the winner once on a fresh test set."}
+    wrong:
+      tuning_on_test: {met: [], text: "Sure. It was measured on the test set, so it is reliable. Picking the configuration with the highest test score is how model selection works."}
+leakage_q4:
+  dev:
+    strong: {met: all, text: "I respect the time order: train on the first two years, compare the two models on the following months, and keep the last months as the final test. A random split would let the models see the future."}
+    vague: {met: [], text: "I would split the data, train both models and compare their errors with a suitable metric."}
+    reply: {met: all, text: "The split is chronological, with the oldest data for training. The model is chosen on a validation period, and a later period is reserved for the final test. Mixing dates randomly would use future data to predict the past."}
+    wrong:
+      tuning_on_test: {met: [chronological], text: "I train on the first two years, then I compare the two models on the last year, which is my test set. I keep the best one and I announce its error on that same test year."}
+  test:
+    strong: {met: all, text: "Past for training, then a block of later months to pick between the two, then the most recent block, untouched, for the final error. No shuffling, or tomorrow's sales would leak into yesterday's forecast."}
+    vague: {met: [], text: "Three years is not a lot, so I would use as much as possible for training and check the predictions visually."}
+    reply: {met: all, text: "So I'd train on the older years, use the next period to decide between the models and the final months only for testing. Shuffling the dates would be cheating with future information."}
+    wrong:
+      tuning_on_test: {met: [chronological], text: "Chronological split: 2.5 years to train and the last 6 months to test. Whichever model wins on the test months is the one I keep, and the test error I got is the number I communicate."}

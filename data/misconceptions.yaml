@@ -1,0 +1,61 @@
+# Recurring mistakes that Probe tracks. "note" is the teaching section used to correct each one.
+- id: precision_recall_swap
+  topic: metrics
+  label: Swapping precision and recall
+  belief: The candidate gives the definition, formula or value of recall for precision, or the reverse.
+  correction: Precision is TP / (TP + FP) and looks at what was flagged. Recall is TP / (TP + FN) and looks at what was really positive.
+  note: metrics.precision_recall
+- id: accuracy_is_enough
+  topic: metrics
+  label: Trusting accuracy on imbalanced data
+  belief: The candidate claims that a high accuracy is enough to call a model good even though one class is rare.
+  correction: On imbalanced data a trivial model reaches a high accuracy, so look at the precision and recall of the rare class.
+  note: metrics.accuracy_imbalance
+- id: train_score_trust
+  topic: overfitting
+  label: Judging a model on its training score
+  belief: The candidate takes a high training score as proof that the model is good or will perform well on new data.
+  correction: Only data kept out of training estimates future performance.
+  note: overfitting.train_score
+- id: regularisation_direction
+  topic: overfitting
+  label: Reversing the effect of regularisation
+  belief: The candidate claims that stronger regularisation makes a model more complex or more flexible, or that it fixes underfitting.
+  correction: Stronger regularisation simplifies the model. It fights overfitting and worsens underfitting.
+  note: overfitting.regularisation
+- id: preprocess_before_split
+  topic: leakage
+  label: Fitting the preprocessing before the split
+  belief: The candidate recommends or accepts fitting a scaler, imputer or feature selector on the full dataset before splitting, or fitting it on the test data.
+  correction: Split first, fit the transformation on the training part only, then apply it to the other parts.
+  note: leakage.preprocessing
+- id: tuning_on_test
+  topic: leakage
+  label: Tuning on the test set
+  belief: The candidate uses the test set to choose a model, a threshold or hyperparameters, or finds that acceptable.
+  correction: Choose with validation data or cross-validation, and use the test set once at the end.
+  note: leakage.test_set
+- id: rag_is_training
+  topic: rag
+  label: Thinking that RAG trains the model
+  belief: The candidate claims that RAG retrains, fine-tunes or updates the weights of the language model with the documents.
+  correction: RAG only inserts retrieved text in the prompt. The weights do not change.
+  note: rag.vs_finetuning
+- id: similarity_is_truth
+  topic: rag
+  label: Equating similarity with correctness
+  belief: The candidate claims that a high similarity score proves that a retrieved chunk is correct, relevant or sufficient, so no check is needed.
+  correction: Similarity means that texts are about similar things. Relevance and truth still have to be checked.
+  note: rag.similarity
+- id: temperature_is_truth
+  topic: llm
+  label: Thinking that temperature 0 guarantees the truth
+  belief: The candidate claims that a low or zero temperature makes answers factually correct or removes hallucinations.
+  correction: A low temperature makes outputs repeatable, not true.
+  note: llm.temperature
+- id: context_is_memory
+  topic: llm
+  label: Mistaking the context for a memory
+  belief: The candidate claims that the model itself remembers earlier conversations or learns permanently from prompts.
+  correction: The model keeps nothing between independent calls. The application stores and resends the history.
+  note: llm.context_window

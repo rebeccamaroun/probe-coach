@@ -1,0 +1,31 @@
+# Two answers per variant of each exercise: "right" and "wrong".
+metrics_e1:
+  - {right: "8 correct out of the 10 flagged, so 80%.", wrong: "8 out of 16, so 50%."}
+  - {right: "9 out of the 12 that were flagged, that is 75%.", wrong: "9 out of 10, so 90%."}
+metrics_e2:
+  - {right: "It finds none of them, so its high accuracy should not convince me.", wrong: "It finds most of them, and the accuracy is high, so it is a good model."}
+  - {right: "Zero. The accuracy is high only because the positive cases are rare, so I am not convinced.", wrong: "The accuracy is very high, so yes, it is convincing and it must find nearly all of them."}
+overfitting_e1:
+  - {right: "B, because its validation score is higher.", wrong: "A, because 100% in training is the best score."}
+  - {right: "B will do better on new data, I look at the validation score.", wrong: "A, since it has the highest training score."}
+overfitting_e2:
+  - {right: "The version with the stronger penalty has the smaller weights and is the simpler model.", wrong: "The version with the weaker penalty has the smaller weights and is simpler, because the penalty adds complexity."}
+  - {right: "The higher penalty gives both the smaller weights and the simpler model.", wrong: "The lower penalty gives the simpler model, a high penalty makes the weights grow."}
+leakage_e1:
+  - {right: "I compute the mean on the training rows only, and I put that same mean in the missing test values.", wrong: "I compute the mean on all the rows together, training and test, and use it everywhere."}
+  - {right: "Only the training rows give the mean. The missing values of the test rows are filled with that training mean.", wrong: "The mean of the whole dataset, because more rows give a better mean."}
+leakage_e2:
+  - {right: "The validation set decides, and I use the test set only once at the end on the winner.", wrong: "The test set decides: I run every model on it and keep the best one."}
+  - {right: "I pick the winner on the validation set. The test set is used one single time, for the final score.", wrong: "I look at the test set for each model and the best test score wins."}
+rag_e1:
+  - {right: "The weights have not changed. The new documents are retrieved and placed in the prompt.", wrong: "Yes, the weights were updated with the new documents, that is how the model knows them."}
+  - {right: "No change in the weights. The model sees a new document when the search puts it in the prompt.", wrong: "The model was retrained on the new documents, so the weights changed."}
+rag_e2:
+  - {right: "No, the scores do not say which one is true. I would check the source and the date of each document.", wrong: "Yes, the one with the higher score is true, so there is nothing to check."}
+  - {right: "The scores cannot decide. I would look for the official and most recent document.", wrong: "The highest similarity is the correct one, no check is needed."}
+llm_e1:
+  - {right: "It guaranteed that the answer is always the same, not that it is correct.", wrong: "It guaranteed that the answer is true, so the date must be right."}
+  - {right: "The answers are consistent, but nothing guarantees that they are true.", wrong: "At temperature 0 the model does not make mistakes, so it guaranteed a correct date."}
+llm_e2:
+  - {right: "No, the model knows nothing about the first call. The application should have sent the history again.", wrong: "Yes, the model remembers the first call, so the application has nothing to do."}
+  - {right: "It cannot answer. The application had to include the name or the earlier messages in the second request.", wrong: "The model learned the name in the first call, so it will answer correctly."}

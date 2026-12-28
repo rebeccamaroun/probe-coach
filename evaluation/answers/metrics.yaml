@@ -1,0 +1,69 @@
+# Annotated answers. "met" lists the rubric criteria satisfied by the text (for "reply": by the first
+# vague answer and the reply together). "wrong" answers express the misconception named in the key.
+metrics_d1:
+  dev:
+    strong: {met: all, text: "Precision is 10 out of 25, so 40%: I divide by the 25 alerts the model raised. The accuracy does not impress me, because with only 2% fraud a model that never alerts already gets 98%."}
+    vague: {met: [], text: "Precision tells you about the quality of the model, and accuracy is another metric that you should look at too."}
+    reply: {met: all, text: "Among the 25 alerts raised, 10 are real frauds, so precision is 40%. And 97.5% accuracy is not good, since fraud is so rare that never alerting would give 98%."}
+    wrong:
+      precision_recall_swap: {met: [baseline], text: "Precision is 10/20 = 50%, because there are 20 real frauds and we found 10 of them. The accuracy is not convincing, since frauds are very rare."}
+      accuracy_is_enough: {met: [value, denominator], text: "Out of 25 alerts, 10 are right, so precision is 40%. But the accuracy of 97.5% is excellent, so overall this is a very good model and I would ship it."}
+  test:
+    strong: {met: all, text: "So we have 25 alerts and 10 are true, that gives a precision of 0.4. For accuracy I'd be careful: only 20 transactions in 1,000 are fraud, so answering 'no fraud' all the time beats this model on accuracy."}
+    vague: {met: [], text: "Well, precision would be about how precise the alerts are, and the accuracy needs to be put in context."}
+    reply: {met: all, text: "OK, precisely: 10 correct alerts over the 25 alerts, 40%. The context is that frauds are only 2% of the data, so a high accuracy is easy to get without catching anything."}
+    wrong:
+      precision_recall_swap: {met: [baseline], text: "We caught 10 of the 20 frauds, so the precision is 50%. I would not trust the accuracy because the classes are so unbalanced, always saying 'normal' would do better."}
+      accuracy_is_enough: {met: [value, denominator], text: "10 of the 25 alerts are correct, that's 40% precision. Still, 97.5% of all transactions are classified correctly, which proves the model works really well."}
+metrics_q1:
+  dev:
+    strong: {met: all, text: "Precision is, among the things we flagged, how many were right. Recall is, among everything we should have found, how many we caught. In a spam filter, low precision means good emails get blocked, low recall means spam gets through."}
+    vague: {met: [], text: "They are two complementary metrics and there is usually a trade-off between them, so you need to balance both."}
+    reply: {met: all, text: "Precision is the share of our alerts that are correct. Recall is the share of real cases that we manage to detect. For fraud, precision avoids bothering honest customers and recall avoids missing frauds."}
+    wrong:
+      precision_recall_swap: {met: [example], text: "Precision is how many of the real positives the model manages to find, and recall is how many of its alerts are correct. For example in spam detection, precision tells you how much of the spam was caught."}
+  test:
+    strong: {met: all, text: "I'd say: when our tool rings the bell, precision is how often it's right to ring. Recall is how many of the real problems made the bell ring at all. Think of a smoke detector: false alarms hurt precision, fires it sleeps through hurt recall."}
+    vague: {met: [], text: "Both measure how good the model is, but from different angles. One is stricter than the other."}
+    reply: {met: all, text: "Precision: of the items the model selects, the proportion that are truly positive. Recall: of the truly positive items, the proportion the model selects. With a cancer test, recall is about not missing sick people."}
+    wrong:
+      precision_recall_swap: {met: [], text: "Recall means that when the model says yes, it is right. Precision means that it does not miss any of the actual positive cases."}
+metrics_q2:
+  dev:
+    strong: {met: all, text: "Recall is 30 over 40, so 75%. It means the test finds three ill patients out of four and leaves ten ill people undetected."}
+    vague: {met: [], text: "The recall looks fairly good here, I would say the test is useful but not perfect."}
+    reply: {met: all, text: "It is 30 detected out of 40 ill patients, 75%, which means 10 ill patients are sent home without being detected."}
+    wrong:
+      precision_recall_swap: {met: [], text: "The recall is 30/50 = 60%, because 30 of the 50 flagged patients are really ill. So when the test is positive, there is a 60% chance of being ill."}
+  test:
+    strong: {met: all, text: "There are 40 ill patients and we detect 30, that's a recall of 0.75. The other quarter of ill patients gets a wrong all-clear, which is dangerous."}
+    vague: {met: [], text: "Recall is important in medicine. I think the value is decent but we would need to see if it is acceptable for doctors."}
+    reply: {met: all, text: "Right, 30/40 gives 75%. In practice we detect 75% of the ill people, and the remaining 10 do not get treated."}
+    wrong:
+      precision_recall_swap: {met: [], text: "50 patients are flagged and 30 of them are ill, so recall equals 60%. It tells the patient how much they can trust a positive result."}
+metrics_q3:
+  dev:
+    strong: {met: all, text: "If I predict that nobody churns, I also get 95%. So the figure proves nothing. I would ask for recall and precision on the customers who actually leave."}
+    vague: {met: [], text: "I would be a bit careful and ask them for more details about how the model was evaluated."}
+    reply: {met: all, text: "A model that says nobody leaves would score 95% as well. I would rather look at the recall and the precision for the churners."}
+    wrong:
+      accuracy_is_enough: {met: [], text: "Congratulations, 95% accuracy is a very strong result. Only one prediction out of twenty is wrong, so the model is ready for production."}
+  test:
+    strong: {met: all, text: "I'd tell them that a one-line script returning 'stays' for everybody has the same 95%. Show me an F1 or a precision-recall curve for the leavers, then we can talk."}
+    vague: {met: [], text: "It's a good start, but a single number is never enough and there may be something behind it."}
+    reply: {met: all, text: "What is behind it is that 95% of people stay, so predicting 'stay' every time reaches the same number. Better to report recall on the people who leave."}
+    wrong:
+      accuracy_is_enough: {met: [], text: "With 95% accuracy the model is right almost all the time, so I would say it is a great model and we can rely on it to spot the customers who leave."}
+metrics_q4:
+  dev:
+    strong: {met: all, text: "Missing a defect is the costly error, so I focus on recall for the defect class. I would lower the threshold so that fewer defects slip through, accepting more false alarms and therefore a lower precision."}
+    vague: {met: [], text: "I would test several settings, look at the results with the business team and pick what works best."}
+    reply: {met: all, text: "Concretely, recall on defects comes first because a miss is expensive. I would set a lower threshold to catch more of them. The downside is more good parts flagged by mistake."}
+    wrong:
+      accuracy_is_enough: {met: [], text: "I would measure the accuracy on the whole production and choose the threshold that maximises it. If the accuracy is above 99%, the detector is good, even if defects are rare."}
+  test:
+    strong: {met: all, text: "A false negative costs a lot here, so I want a very high recall on defects. I pick the cut-off by weighing the cost of a miss against the cost of a check, which pushes it down. We will inspect more good parts for nothing, that's the price."}
+    vague: {met: [], text: "It depends on the context. You need a good metric and a good threshold, and you can tune them on some data."}
+    reply: {met: all, text: "Here the metric is recall, since we cannot afford to miss defects. The threshold goes down so the model flags more parts. That means more false positives to inspect."}
+    wrong:
+      accuracy_is_enough: {met: [], text: "Accuracy is the right summary, it covers all parts. I keep the default threshold of 0.5 and as long as accuracy stays around 99% the model does its job."}
