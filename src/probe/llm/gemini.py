@@ -2,7 +2,6 @@
 
 import re
 
-import httpx
 from google import genai
 from google.genai import errors, types
 
@@ -35,7 +34,9 @@ class GeminiProvider:
             )
         except errors.APIError as error:
             raise _provider_error(error) from error
-        except httpx.HTTPError as error:
+        except Exception as error:
+            # The SDK lets the errors of its HTTP library through, and this library depends on the
+            # version of the SDK. Whatever happens in this call must not stop the interview.
             raise ProviderError(f"Network error: {type(error).__name__}") from error
         usage = response.usage_metadata
         return Completion(

@@ -1,0 +1,756 @@
+{
+ "note": "Scores of the rubric prompt on the clean test answers, from an exploratory run. Only the scores were kept, so this run cannot be replayed.",
+ "correct_verdicts": 125,
+ "answers": [
+  {
+   "question": "metrics_d1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_d1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "metrics_d1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_d1",
+   "kind": "misconception",
+   "expected_score": 0.4,
+   "rubric_prompt": 0.4
+  },
+  {
+   "question": "metrics_d1",
+   "kind": "misconception",
+   "expected_score": 0.5,
+   "rubric_prompt": 0.5
+  },
+  {
+   "question": "metrics_q1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_q1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "metrics_q1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_q1",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "metrics_q2",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_q2",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "metrics_q2",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.9
+  },
+  {
+   "question": "metrics_q2",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "metrics_q3",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_q3",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "metrics_q3",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_q3",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "metrics_q4",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_q4",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "metrics_q4",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.9
+  },
+  {
+   "question": "metrics_q4",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "overfitting_d1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_d1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "overfitting_d1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_d1",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "overfitting_d1",
+   "kind": "misconception",
+   "expected_score": 0.4,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "overfitting_q1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_q1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.4
+  },
+  {
+   "question": "overfitting_q1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_q1",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "overfitting_q2",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_q2",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "overfitting_q2",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_q2",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "overfitting_q3",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_q3",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "overfitting_q3",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.9
+  },
+  {
+   "question": "overfitting_q3",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "overfitting_q4",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_q4",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "overfitting_q4",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.8
+  },
+  {
+   "question": "overfitting_q4",
+   "kind": "misconception",
+   "expected_score": 0.4,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "leakage_d1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_d1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "leakage_d1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_d1",
+   "kind": "misconception",
+   "expected_score": 0.5,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "leakage_d1",
+   "kind": "misconception",
+   "expected_score": 0.4,
+   "rubric_prompt": 0.4
+  },
+  {
+   "question": "leakage_q1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_q1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "leakage_q1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.9
+  },
+  {
+   "question": "leakage_q1",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "leakage_q2",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_q2",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "leakage_q2",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_q2",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "leakage_q3",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_q3",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "leakage_q3",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_q3",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "leakage_q4",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_q4",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "leakage_q4",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_q4",
+   "kind": "misconception",
+   "expected_score": 0.4,
+   "rubric_prompt": 0.6
+  },
+  {
+   "question": "rag_d1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_d1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "rag_d1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.9
+  },
+  {
+   "question": "rag_d1",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "rag_d1",
+   "kind": "misconception",
+   "expected_score": 0.5,
+   "rubric_prompt": 0.5
+  },
+  {
+   "question": "rag_q1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_q1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "rag_q1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_q1",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "rag_q2",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_q2",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "rag_q2",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_q2",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "rag_q3",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_q3",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.4
+  },
+  {
+   "question": "rag_q3",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.9
+  },
+  {
+   "question": "rag_q3",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "rag_q4",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_q4",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "rag_q4",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_q4",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "llm_d1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_d1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "llm_d1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.9
+  },
+  {
+   "question": "llm_d1",
+   "kind": "misconception",
+   "expected_score": 0.5,
+   "rubric_prompt": 0.4
+  },
+  {
+   "question": "llm_d1",
+   "kind": "misconception",
+   "expected_score": 0.4,
+   "rubric_prompt": 0.4
+  },
+  {
+   "question": "llm_q1",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_q1",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "llm_q1",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.8
+  },
+  {
+   "question": "llm_q1",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "llm_q2",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_q2",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "llm_q2",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 0.7
+  },
+  {
+   "question": "llm_q2",
+   "kind": "misconception",
+   "expected_score": 0.4,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "llm_q3",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_q3",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.3
+  },
+  {
+   "question": "llm_q3",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_q3",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "llm_q4",
+   "kind": "strong",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_q4",
+   "kind": "vague",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "llm_q4",
+   "kind": "follow_up",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_q4",
+   "kind": "misconception",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "metrics_e1",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_e1",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.1
+  },
+  {
+   "question": "metrics_e2",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "metrics_e2",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "overfitting_e1",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_e1",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "overfitting_e2",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "overfitting_e2",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "leakage_e1",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_e1",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.5
+  },
+  {
+   "question": "leakage_e2",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "leakage_e2",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.0
+  },
+  {
+   "question": "rag_e1",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_e1",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.5
+  },
+  {
+   "question": "rag_e2",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "rag_e2",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.2
+  },
+  {
+   "question": "llm_e1",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_e1",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.5
+  },
+  {
+   "question": "llm_e2",
+   "kind": "exercise_right",
+   "expected_score": 1.0,
+   "rubric_prompt": 1.0
+  },
+  {
+   "question": "llm_e2",
+   "kind": "exercise_wrong",
+   "expected_score": 0.0,
+   "rubric_prompt": 0.5
+  }
+ ]
+}

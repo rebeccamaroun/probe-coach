@@ -1,6 +1,5 @@
 """Local Ollama provider."""
 
-import httpx
 import ollama
 
 from probe.llm.base import Completion, LLMRequest, ProviderError
@@ -26,7 +25,7 @@ class OllamaProvider:
             raise ProviderError(
                 f"Ollama error {error.status_code}", retryable=error.status_code >= 500
             ) from error
-        except (httpx.HTTPError, ConnectionError) as error:
+        except Exception as error:  # Any error of the HTTP library, whatever its version.
             raise ProviderError(f"Ollama is unreachable: {type(error).__name__}") from error
         return Completion(
             text=response.message.content or "",

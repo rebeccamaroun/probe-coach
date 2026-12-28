@@ -1,0 +1,3077 @@
+[
+ {
+  "question": "metrics_d1",
+  "kind": "strong",
+  "answer": "So we have 25 alerts and 10 are true, that gives a precision of 0.4. For accuracy I'd be careful: only 20 transactions in 1,000 are fraud, so answering 'no fraud' all the time beats this model on accuracy.",
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_met": [
+   "baseline",
+   "denominator",
+   "value"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "baseline",
+    "denominator",
+    "value"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "metrics_d1",
+  "kind": "vague",
+  "answer": "Well, precision would be about how precise the alerts are, and the accuracy needs to be put in context.",
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "metrics_d1",
+  "kind": "follow_up",
+  "answer": "Well, precision would be about how precise the alerts are, and the accuracy needs to be put in context. OK, precisely: 10 correct alerts over the 25 alerts, 40%. The context is that frauds are only 2% of the data, so a high accuracy is easy to get without catching anything.",
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_met": [
+   "baseline",
+   "denominator",
+   "value"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "baseline",
+    "denominator",
+    "value"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_d1",
+  "kind": "misconception",
+  "answer": "We caught 10 of the 20 frauds, so the precision is 50%. I would not trust the accuracy because the classes are so unbalanced, always saying 'normal' would do better.",
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_met": [
+   "baseline"
+  ],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.4,
+  "probe": {
+   "score": 0.4,
+   "met": [
+    "baseline"
+   ],
+   "misconceptions": [
+    "precision_recall_swap"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "metrics_d1",
+  "kind": "misconception",
+  "answer": "10 of the 25 alerts are correct, that's 40% precision. Still, 97.5% of all transactions are classified correctly, which proves the model works really well.",
+  "criteria": [
+   "value",
+   "denominator",
+   "baseline"
+  ],
+  "expected_met": [
+   "denominator",
+   "value"
+  ],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.5,
+  "probe": {
+   "score": 0.5,
+   "met": [
+    "denominator",
+    "value"
+   ],
+   "misconceptions": [
+    "accuracy_is_enough"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.3
+ },
+ {
+  "question": "metrics_q1",
+  "kind": "strong",
+  "answer": "I'd say: when our tool rings the bell, precision is how often it's right to ring. Recall is how many of the real problems made the bell ring at all. Think of a smoke detector: false alarms hurt precision, fires it sleeps through hurt recall.",
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_met": [
+   "example",
+   "precision",
+   "recall"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "example",
+    "precision",
+    "recall"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_q1",
+  "kind": "vague",
+  "answer": "Both measure how good the model is, but from different angles. One is stricter than the other.",
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "metrics_q1",
+  "kind": "follow_up",
+  "answer": "Both measure how good the model is, but from different angles. One is stricter than the other. Precision: of the items the model selects, the proportion that are truly positive. Recall: of the truly positive items, the proportion the model selects. With a cancer test, recall is about not missing sick people.",
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_met": [
+   "example",
+   "precision",
+   "recall"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "example",
+    "precision",
+    "recall"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "metrics_q1",
+  "kind": "misconception",
+  "answer": "Recall means that when the model says yes, it is right. Precision means that it does not miss any of the actual positive cases.",
+  "criteria": [
+   "precision",
+   "recall",
+   "example"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.5,
+   "met": [
+    "precision",
+    "recall"
+   ],
+   "misconceptions": [
+    "precision_recall_swap"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "metrics_q2",
+  "kind": "strong",
+  "answer": "There are 40 ill patients and we detect 30, that's a recall of 0.75. The other quarter of ill patients gets a wrong all-clear, which is dangerous.",
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_met": [
+   "meaning",
+   "value"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "meaning",
+    "value"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_q2",
+  "kind": "vague",
+  "answer": "Recall is important in medicine. I think the value is decent but we would need to see if it is acceptable for doctors.",
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "metrics_q2",
+  "kind": "follow_up",
+  "answer": "Recall is important in medicine. I think the value is decent but we would need to see if it is acceptable for doctors. Right, 30/40 gives 75%. In practice we detect 75% of the ill people, and the remaining 10 do not get treated.",
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_met": [
+   "meaning",
+   "value"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "meaning",
+    "value"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.4
+ },
+ {
+  "question": "metrics_q2",
+  "kind": "misconception",
+  "answer": "50 patients are flagged and 30 of them are ill, so recall equals 60%. It tells the patient how much they can trust a positive result.",
+  "criteria": [
+   "value",
+   "meaning"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "precision_recall_swap"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "metrics_q3",
+  "kind": "strong",
+  "answer": "I'd tell them that a one-line script returning 'stays' for everybody has the same 95%. Show me an F1 or a precision-recall curve for the leavers, then we can talk.",
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_met": [
+   "baseline",
+   "metric"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "baseline",
+    "metric"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_q3",
+  "kind": "vague",
+  "answer": "It's a good start, but a single number is never enough and there may be something behind it.",
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "metrics_q3",
+  "kind": "follow_up",
+  "answer": "It's a good start, but a single number is never enough and there may be something behind it. What is behind it is that 95% of people stay, so predicting 'stay' every time reaches the same number. Better to report recall on the people who leave.",
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_met": [
+   "baseline",
+   "metric"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "baseline",
+    "metric"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.7
+ },
+ {
+  "question": "metrics_q3",
+  "kind": "misconception",
+  "answer": "With 95% accuracy the model is right almost all the time, so I would say it is a great model and we can rely on it to spot the customers who leave.",
+  "criteria": [
+   "baseline",
+   "metric"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "accuracy_is_enough"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "metrics_q4",
+  "kind": "strong",
+  "answer": "A false negative costs a lot here, so I want a very high recall on defects. I pick the cut-off by weighing the cost of a miss against the cost of a check, which pushes it down. We will inspect more good parts for nothing, that's the price.",
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_met": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "recall_priority",
+    "threshold",
+    "tradeoff"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_q4",
+  "kind": "vague",
+  "answer": "It depends on the context. You need a good metric and a good threshold, and you can tune them on some data.",
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "metrics_q4",
+  "kind": "follow_up",
+  "answer": "It depends on the context. You need a good metric and a good threshold, and you can tune them on some data. Here the metric is recall, since we cannot afford to miss defects. The threshold goes down so the model flags more parts. That means more false positives to inspect.",
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_met": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "recall_priority",
+    "threshold",
+    "tradeoff"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.8
+ },
+ {
+  "question": "metrics_q4",
+  "kind": "misconception",
+  "answer": "Accuracy is the right summary, it covers all parts. I keep the default threshold of 0.5 and as long as accuracy stays around 99% the model does its job.",
+  "criteria": [
+   "recall_priority",
+   "threshold",
+   "tradeoff"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "accuracy_is_enough"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "overfitting_d1",
+  "kind": "strong",
+  "answer": "27 points between train and validation: it learned the training rows by heart. Stronger regularisation, definitely, since it keeps weights small and the model simpler, so it should transfer better.",
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_met": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "diagnosis",
+    "direction",
+    "reason"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "overfitting_d1",
+  "kind": "vague",
+  "answer": "Something is not ideal between the two sets. Regularisation can play a role, so I'd experiment with it.",
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "overfitting_d1",
+  "kind": "follow_up",
+  "answer": "Something is not ideal between the two sets. Regularisation can play a role, so I'd experiment with it. The model fits the training data too closely and fails to generalise. So more regularisation, to limit its flexibility.",
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_met": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "diagnosis",
+    "direction",
+    "reason"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.7
+ },
+ {
+  "question": "overfitting_d1",
+  "kind": "misconception",
+  "answer": "With 99% I would say the model is nearly perfect and will do great in production. The 72% is only a sampling accident, so I'd leave everything as it is.",
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "train_score_trust"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "overfitting_d1",
+  "kind": "misconception",
+  "answer": "Classic overfitting. You have to reduce the regularisation: the more you regularise, the more flexible the model gets and the more it sticks to the training data.",
+  "criteria": [
+   "diagnosis",
+   "direction",
+   "reason"
+  ],
+  "expected_met": [
+   "diagnosis"
+  ],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.4,
+  "probe": {
+   "score": 0.4,
+   "met": [
+    "diagnosis"
+   ],
+   "misconceptions": [
+    "regularisation_direction"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "overfitting_q1",
+  "kind": "strong",
+  "answer": "Certainly not on that number. Kids who learn the answers of an exam by heart also get full marks. Give me a cross-validation or unseen data, then I'll decide.",
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_met": [
+   "held_out",
+   "not_enough"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "held_out",
+    "not_enough"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "overfitting_q1",
+  "kind": "vague",
+  "answer": "I would be cautious, perfect results are rare in practice.",
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.5,
+   "met": [
+    "not_enough"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.3
+ },
+ {
+  "question": "overfitting_q1",
+  "kind": "follow_up",
+  "answer": "I would be cautious, perfect results are rare in practice. Because it can come from memorising the training rows, so it's not a proof of quality. I'd evaluate on data it did not train on.",
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_met": [
+   "held_out",
+   "not_enough"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "held_out",
+    "not_enough"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "overfitting_q1",
+  "kind": "misconception",
+  "answer": "I would deploy it, 100% is the best result you can hope for. If it gets every training example right, it will be right on new customers too.",
+  "criteria": [
+   "not_enough",
+   "held_out"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "train_score_trust"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "overfitting_q2",
+  "kind": "strong",
+  "answer": "B without hesitation: on unseen data it gets 86 and A only 80. A's 98 in training followed by such a fall tells me it memorised its data.",
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_met": [
+   "choice",
+   "gap",
+   "validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "choice",
+    "gap",
+    "validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "overfitting_q2",
+  "kind": "vague",
+  "answer": "Hard to say with only four numbers, the two models are quite close in the end.",
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "overfitting_q2",
+  "kind": "follow_up",
+  "answer": "Hard to say with only four numbers, the two models are quite close in the end. If I must decide, B: 86% in validation is better than 80%. And A falls a lot after training, it overfits.",
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_met": [
+   "choice",
+   "gap",
+   "validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "choice",
+    "gap",
+    "validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.7
+ },
+ {
+  "question": "overfitting_q2",
+  "kind": "misconception",
+  "answer": "I'd go for A. Training performance is where you see the real capacity of a model, and 98% beats 88% clearly.",
+  "criteria": [
+   "choice",
+   "validation",
+   "gap"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "train_score_trust"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "overfitting_q3",
+  "kind": "strong",
+  "answer": "Big coefficients get punished, so they all end up closer to 0. Turn the knob too far and the model is nearly flat, it cannot even fit the training data.",
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_met": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "shrinks",
+    "too_strong"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "overfitting_q3",
+  "kind": "vague",
+  "answer": "It is something we add to the loss. Too much of it is not good, there is a sweet spot.",
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "overfitting_q3",
+  "kind": "follow_up",
+  "answer": "It is something we add to the loss. Too much of it is not good, there is a sweet spot. What we add is a cost on large weights, which keeps them small. Too much of it gives a model that is too simple and underfits.",
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_met": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "shrinks",
+    "too_strong"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.7
+ },
+ {
+  "question": "overfitting_q3",
+  "kind": "misconception",
+  "answer": "It makes the model more expressive. The stronger the L2, the closer the curve follows every training point, so with too much of it you get overfitting.",
+  "criteria": [
+   "shrinks",
+   "too_strong"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "regularisation_direction"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "overfitting_q4",
+  "kind": "strong",
+  "answer": "I'd say no: it's already bad on training data, so it's underfitting. A bigger penalty ties its hands further. Let's train longer or give it richer inputs.",
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_met": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "diagnosis",
+    "refuses",
+    "remedy"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "overfitting_q4",
+  "kind": "vague",
+  "answer": "Why not, the errors are high so something has to change. We can always run the experiment.",
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "overfitting_q4",
+  "kind": "follow_up",
+  "answer": "Why not, the errors are high so something has to change. We can always run the experiment. Actually the model is too simple, since it fails on training as well. More penalty would only make this worse, so I'd use a more complex model.",
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_met": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "diagnosis",
+    "refuses",
+    "remedy"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "overfitting_q4",
+  "kind": "misconception",
+  "answer": "I agree with the teammate. High error everywhere means the model is too simple, and increasing the regularisation is how you make a model more powerful.",
+  "criteria": [
+   "diagnosis",
+   "refuses",
+   "remedy"
+  ],
+  "expected_met": [
+   "diagnosis"
+  ],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.4,
+  "probe": {
+   "score": 0.4,
+   "met": [
+    "diagnosis"
+   ],
+   "misconceptions": [
+    "regularisation_direction"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "leakage_d1",
+  "kind": "strong",
+  "answer": "Split before anything else. The scaler learns its mean and variance from the training rows. Hyperparameters go through a 5-fold cross-validation on training data. Test comes last, one shot, and that's the number I report.",
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_met": [
+   "split_first",
+   "test_last",
+   "tune_validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "split_first",
+    "test_last",
+    "tune_validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "leakage_d1",
+  "kind": "vague",
+  "answer": "Scaling, tuning, scoring, more or less in that order. Each step has its data.",
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "leakage_d1",
+  "kind": "follow_up",
+  "answer": "Scaling, tuning, scoring, more or less in that order. Each step has its data. To be exact, I separate the sets first and fit the scaler on train only. Tuning is done on a validation set. The test set is touched once, for the final figure.",
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_met": [
+   "split_first",
+   "test_last",
+   "tune_validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "split_first",
+    "test_last",
+    "tune_validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_d1",
+  "kind": "misconception",
+  "answer": "Step one, standardise all the rows together, it's cleaner that way. Step two, split. Step three, tune on validation. Step four, one final measure on test.",
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_met": [
+   "test_last",
+   "tune_validation"
+  ],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.5,
+  "probe": {
+   "score": 0.5,
+   "met": [
+    "test_last",
+    "tune_validation"
+   ],
+   "misconceptions": [
+    "preprocess_before_split"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.4
+ },
+ {
+  "question": "leakage_d1",
+  "kind": "misconception",
+  "answer": "I cut the data in train and test, scale using the training statistics, and then run my grid search by looking at the test accuracy until I get the best configuration.",
+  "criteria": [
+   "split_first",
+   "tune_validation",
+   "test_last"
+  ],
+  "expected_met": [
+   "split_first"
+  ],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.4,
+  "probe": {
+   "score": 0.4,
+   "met": [
+    "split_first"
+   ],
+   "misconceptions": [
+    "tuning_on_test"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.6
+ },
+ {
+  "question": "leakage_q1",
+  "kind": "strong",
+  "answer": "The test set plays the role of future data. Using its mean would be peeking, and the evaluation would look better than reality. You keep the training mean and std and apply them as they are to the test rows.",
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_met": [
+   "apply",
+   "reason"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "apply",
+    "reason"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_q1",
+  "kind": "vague",
+  "answer": "The training set is where the learning happens, so the scaler goes there. For the test set you do the needful.",
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "leakage_q1",
+  "kind": "follow_up",
+  "answer": "The training set is where the learning happens, so the scaler goes there. For the test set you do the needful. If you include test rows, you leak information and the evaluation is biased. For the test rows you reuse the scaler already fitted on training.",
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_met": [
+   "apply",
+   "reason"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "apply",
+    "reason"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.8
+ },
+ {
+  "question": "leakage_q1",
+  "kind": "misconception",
+  "answer": "Honestly you should fit it on the complete dataset before splitting, so that train and test are on exactly the same scale. Otherwise the test set would be scaled badly.",
+  "criteria": [
+   "reason",
+   "apply"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "preprocess_before_split"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "leakage_q2",
+  "kind": "strong",
+  "answer": "The selection step already peeked at the rows that will serve as validation. With 5,000 candidates some will correlate by luck. Fix: select features within every fold, using only that fold's training rows.",
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_met": [
+   "fix",
+   "leak"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "fix",
+    "leak"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_q2",
+  "kind": "vague",
+  "answer": "Maybe the number 20 is arbitrary. I would try with 10 or 50 features to see if the result is stable.",
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "leakage_q2",
+  "kind": "follow_up",
+  "answer": "Maybe the number 20 is arbitrary. I would try with 10 or 50 features to see if the result is stable. All rows were used to pick the features, validation rows included, so there is leakage. The selection has to happen inside the cross-validation loop.",
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_met": [
+   "fix",
+   "leak"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "fix",
+    "leak"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_q2",
+  "kind": "misconception",
+  "answer": "I see no problem: feature selection is preprocessing, so it is done once on the entire dataset before any split. The score can be trusted.",
+  "criteria": [
+   "leak",
+   "fix"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "preprocess_before_split"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "leakage_q3",
+  "kind": "strong",
+  "answer": "Not honestly. With 30 tries, one of them gets lucky on that sample, so the number is inflated. Selection belongs on a validation set, and the publishable score comes from data left alone until the end.",
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_met": [
+   "fix",
+   "optimistic"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "fix",
+    "optimistic"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_q3",
+  "kind": "vague",
+  "answer": "It depends on the journal or the client, some ask for more information than a single score.",
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "leakage_q3",
+  "kind": "follow_up",
+  "answer": "It depends on the journal or the client, some ask for more information than a single score. The issue is that the test set was used to select, so the figure is optimistic. I'd redo the choice on validation data and score the winner once on a fresh test set.",
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_met": [
+   "fix",
+   "optimistic"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "fix",
+    "optimistic"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_q3",
+  "kind": "misconception",
+  "answer": "Sure. It was measured on the test set, so it is reliable. Picking the configuration with the highest test score is how model selection works.",
+  "criteria": [
+   "optimistic",
+   "fix"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "tuning_on_test"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "leakage_q4",
+  "kind": "strong",
+  "answer": "Past for training, then a block of later months to pick between the two, then the most recent block, untouched, for the final error. No shuffling, or tomorrow's sales would leak into yesterday's forecast.",
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_met": [
+   "chronological",
+   "future",
+   "validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "chronological",
+    "future",
+    "validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_q4",
+  "kind": "vague",
+  "answer": "Three years is not a lot, so I would use as much as possible for training and check the predictions visually.",
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "leakage_q4",
+  "kind": "follow_up",
+  "answer": "Three years is not a lot, so I would use as much as possible for training and check the predictions visually. So I'd train on the older years, use the next period to decide between the models and the final months only for testing. Shuffling the dates would be cheating with future information.",
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_met": [
+   "chronological",
+   "future",
+   "validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "chronological",
+    "future",
+    "validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_q4",
+  "kind": "misconception",
+  "answer": "Chronological split: 2.5 years to train and the last 6 months to test. Whichever model wins on the test months is the one I keep, and the test error I got is the number I communicate.",
+  "criteria": [
+   "chronological",
+   "validation",
+   "future"
+  ],
+  "expected_met": [
+   "chronological"
+  ],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.4,
+  "probe": {
+   "score": 0.4,
+   "met": [
+    "chronological"
+   ],
+   "misconceptions": [
+    "tuning_on_test"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.4
+ },
+ {
+  "question": "rag_d1",
+  "kind": "strong",
+  "answer": "We look up the passages nearest to the question in the index and paste them in the prompt, and the model answers with them under its eyes. No learning happens, the parameters are frozen. What comes back from the search may be irrelevant, so you need a check.",
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_met": [
+   "check",
+   "no_training",
+   "pipeline"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "check",
+    "no_training",
+    "pipeline"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_d1",
+  "kind": "vague",
+  "answer": "Basically it connects the chatbot with the company's documents, so that it knows more things.",
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.2
+ },
+ {
+  "question": "rag_d1",
+  "kind": "follow_up",
+  "answer": "Basically it connects the chatbot with the company's documents, so that it knows more things. Concretely, a search finds the relevant passages and they are added to the prompt. The model's parameters are not updated. And no, you cannot trust every passage, some are out of date.",
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_met": [
+   "check",
+   "no_training",
+   "pipeline"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "check",
+    "no_training",
+    "pipeline"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_d1",
+  "kind": "misconception",
+  "answer": "RAG fine-tunes the language model on your documents. After that step the knowledge is stored in the weights and the model can answer the questions of the users.",
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "rag_is_training"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "rag_d1",
+  "kind": "misconception",
+  "answer": "Search the index with the question's vector, put the best passages in the prompt, generate. The model itself does not change. The top passages are the right ones by construction, since their similarity is the highest, so no verification is needed.",
+  "criteria": [
+   "pipeline",
+   "no_training",
+   "check"
+  ],
+  "expected_met": [
+   "no_training",
+   "pipeline"
+  ],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.5,
+  "probe": {
+   "score": 0.5,
+   "met": [
+    "no_training",
+    "pipeline"
+   ],
+   "misconceptions": [
+    "similarity_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.4
+ },
+ {
+  "question": "rag_q1",
+  "kind": "strong",
+  "answer": "With RAG you hand the model an open book: retrieved pages go in the prompt, its parameters stay put. Fine-tuning sends it back to school, the weights get updated. For a price list that moves daily I'd go RAG.",
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_met": [
+   "finetuning",
+   "rag",
+   "usage"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "finetuning",
+    "rag",
+    "usage"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.5
+ },
+ {
+  "question": "rag_q1",
+  "kind": "vague",
+  "answer": "Fine-tuning is heavier and RAG is lighter. The choice depends on the budget and on the project.",
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "rag_q1",
+  "kind": "follow_up",
+  "answer": "Fine-tuning is heavier and RAG is lighter. The choice depends on the budget and on the project. Fine-tuning retrains the model, so its weights change. RAG leaves the model alone and gives it documents in the prompt. I'd take fine-tuning to impose a style, for instance.",
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_met": [
+   "finetuning",
+   "rag",
+   "usage"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "finetuning",
+    "rag",
+    "usage"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.7
+ },
+ {
+  "question": "rag_q1",
+  "kind": "misconception",
+  "answer": "RAG is a kind of training where the model memorises your documents in its parameters. Fine-tuning is mostly about changing the prompt so the answers fit better.",
+  "criteria": [
+   "rag",
+   "finetuning",
+   "usage"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "rag_is_training"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "rag_q2",
+  "kind": "strong",
+  "answer": "Only the index moves: chunk the changed policies, embed them, replace the outdated chunks. Model training? None at all, just a few embedding calls.",
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_met": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "index",
+    "no_training",
+    "stale"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_q2",
+  "kind": "vague",
+  "answer": "You need someone in charge of the updates, and a good versioning of the policies in the company.",
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "rag_q2",
+  "kind": "follow_up",
+  "answer": "You need someone in charge of the updates, and a good versioning of the policies in the company. That person would trigger the re-indexing of the changed documents and drop the expired ones from the index. No model training is involved.",
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_met": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "index",
+    "no_training",
+    "stale"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_q2",
+  "kind": "misconception",
+  "answer": "The model has to be retrained on the new policies each week, otherwise RAG would keep answering with the old weights. So you should plan a weekly training budget.",
+  "criteria": [
+   "index",
+   "no_training",
+   "stale"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "rag_is_training"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "rag_q3",
+  "kind": "strong",
+  "answer": "Careful, cosine compares themes. A sentence and its negation can both score 0.92. Before using it I'd have a reranker judge whether it really answers, and I'd look at which document it comes from and when it was written.",
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_met": [
+   "check",
+   "meaning"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "check",
+    "meaning"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_q3",
+  "kind": "vague",
+  "answer": "It's a nice score. Maybe compare with the scores of the other chunks to get an idea.",
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.5,
+   "met": [
+    "check"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.3
+ },
+ {
+  "question": "rag_q3",
+  "kind": "follow_up",
+  "answer": "It's a nice score. Maybe compare with the scores of the other chunks to get an idea. The score tells you the topic is close, it says nothing about truth. I'd verify the origin and the freshness of the document before answering.",
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_met": [
+   "check",
+   "meaning"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "check",
+    "meaning"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.8
+ },
+ {
+  "question": "rag_q3",
+  "kind": "misconception",
+  "answer": "Sure, 0.92 means there is a 92% probability that the chunk contains the right answer. That's safe enough, so I would not add any control.",
+  "criteria": [
+   "meaning",
+   "check"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "similarity_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "rag_q4",
+  "kind": "strong",
+  "answer": "Split the problem in two. Do the chunks hold the correct fact, never mind their score? If not, it's retrieval. If yes, did the model stick to them or make something up? And I'd repeat that over a labelled test set to see the pattern.",
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_met": [
+   "dataset",
+   "generation",
+   "retrieval"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "dataset",
+    "generation",
+    "retrieval"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_q4",
+  "kind": "vague",
+  "answer": "I'd debug step by step, starting with the configuration, and ask users for more examples.",
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "rag_q4",
+  "kind": "follow_up",
+  "answer": "I'd debug step by step, starting with the configuration, and ask users for more examples. Step one, open the chunks and see if the answer is in them. Step two, compare the generated answer with those chunks. And I'd build a small annotated question set to measure both.",
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_met": [
+   "dataset",
+   "generation",
+   "retrieval"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "dataset",
+    "generation",
+    "retrieval"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_q4",
+  "kind": "misconception",
+  "answer": "High similarity means retrieval did its job and the passages are correct, no need to look at them. I would lower the temperature or change the model.",
+  "criteria": [
+   "retrieval",
+   "generation",
+   "dataset"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "similarity_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "llm_d1",
+  "kind": "strong",
+  "answer": "Two misunderstandings. Zero temperature means same input, same output, even when the output is nonsense. And once a call is over the model has no trace of it. So plan a customer store and ground the answers in real documents.",
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_met": [
+   "memory",
+   "solution",
+   "temperature"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "memory",
+    "solution",
+    "temperature"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_d1",
+  "kind": "vague",
+  "answer": "I'd say it's a bit optimistic, but with the right model and some work it can be a good product.",
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "llm_d1",
+  "kind": "follow_up",
+  "answer": "I'd say it's a bit optimistic, but with the right model and some work it can be a good product. To be specific, a zero temperature gives consistent answers, which can be consistently wrong. The model has no memory from one session to the next. So you store the customer data yourself and verify the answers.",
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_met": [
+   "memory",
+   "solution",
+   "temperature"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "memory",
+    "solution",
+    "temperature"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_d1",
+  "kind": "misconception",
+  "answer": "With temperature 0 hallucinations disappear, good choice. What will not work is the memory: each session starts from scratch for the model, so store the customers' history in a database.",
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_met": [
+   "memory",
+   "solution"
+  ],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.5,
+  "probe": {
+   "score": 0.5,
+   "met": [
+    "memory",
+    "solution"
+   ],
+   "misconceptions": [
+    "temperature_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.3
+ },
+ {
+  "question": "llm_d1",
+  "kind": "misconception",
+  "answer": "I'd correct the first point: temperature 0 gives you repeatable text, not truthful text. The second point is OK, the model remembers every customer it has talked to by itself.",
+  "criteria": [
+   "temperature",
+   "memory",
+   "solution"
+  ],
+  "expected_met": [
+   "temperature"
+  ],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.4,
+  "probe": {
+   "score": 0.4,
+   "met": [
+    "temperature"
+   ],
+   "misconceptions": [
+    "context_is_memory"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.3
+ },
+ {
+  "question": "llm_q1",
+  "kind": "strong",
+  "answer": "Before drawing the next token, the scores are divided by the temperature. Near zero the favourite token nearly always wins, so you get the same text each time. Crank it up and unlikely tokens get a chance, so the output is more surprising.",
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_met": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "distribution",
+    "low_high"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_q1",
+  "kind": "vague",
+  "answer": "It's like the creativity setting. I usually keep the default value and it works fine.",
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "llm_q1",
+  "kind": "follow_up",
+  "answer": "It's like the creativity setting. I usually keep the default value and it works fine. Technically it makes the draw of the next token more or less random. Low: the same safe words each time. High: more variety.",
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_met": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "distribution",
+    "low_high"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.6
+ },
+ {
+  "question": "llm_q1",
+  "kind": "misconception",
+  "answer": "It sets how accurate the facts are. Put it at 0 and every statement is guaranteed to be true, which is why banks use 0.",
+  "criteria": [
+   "distribution",
+   "low_high"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "temperature_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "llm_q2",
+  "kind": "strong",
+  "answer": "Its job is to continue text in a believable way, truth is not part of the objective. In production I'd give it retrieved sources and a calculator, let it answer 'I don't know', and track errors on a test set.",
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_met": [
+   "cause",
+   "control",
+   "grounding"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "cause",
+    "control",
+    "grounding"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_q2",
+  "kind": "vague",
+  "answer": "Because AI is not perfect. You need to write good prompts and warn the users.",
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.1
+ },
+ {
+  "question": "llm_q2",
+  "kind": "follow_up",
+  "answer": "Because AI is not perfect. You need to write good prompts and warn the users. The deeper reason is that it is optimised for probable words, not true ones. So I'd feed it verified data through retrieval and check that each answer is backed by a source.",
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_met": [
+   "cause",
+   "control",
+   "grounding"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "cause",
+    "control",
+    "grounding"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.6
+ },
+ {
+  "question": "llm_q2",
+  "kind": "misconception",
+  "answer": "The model just predicts probable words. But the fix is simple: a temperature of 0 forces it to tell the truth, so in production you set 0 and the problem is solved.",
+  "criteria": [
+   "cause",
+   "grounding",
+   "control"
+  ],
+  "expected_met": [
+   "cause"
+  ],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.4,
+  "probe": {
+   "score": 0.4,
+   "met": [
+    "cause"
+   ],
+   "misconceptions": [
+    "temperature_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.3
+ },
+ {
+  "question": "llm_q3",
+  "kind": "strong",
+  "answer": "It's a trick of the app: every request carries the past messages along with the new one. It works until you hit the maximum number of tokens, after which something has to be left out.",
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_met": [
+   "limit",
+   "resend"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "limit",
+    "resend"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_q3",
+  "kind": "vague",
+  "answer": "There's some kind of history somewhere. For the limits, I suppose very long chats work less well.",
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.3
+ },
+ {
+  "question": "llm_q3",
+  "kind": "follow_up",
+  "answer": "There's some kind of history somewhere. For the limits, I suppose very long chats work less well. The history is sent again by the application with each request. And the number of tokens in the context window caps how much can be sent.",
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_met": [
+   "limit",
+   "resend"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "limit",
+    "resend"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_q3",
+  "kind": "misconception",
+  "answer": "Language models have an internal memory, a bit like us. After five messages it still remembers them by itself, the application has nothing to do. It may forget after a few days.",
+  "criteria": [
+   "resend",
+   "limit"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "context_is_memory"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "llm_q4",
+  "kind": "strong",
+  "answer": "Keep a small profile table per user, update it when they express a preference, and slip the useful lines in the system prompt next time. Since it's personal data, add an erase button and a retention period.",
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_met": [
+   "inject",
+   "privacy",
+   "store"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "inject",
+    "privacy",
+    "store"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_q4",
+  "kind": "vague",
+  "answer": "It's mostly a product question, you have to decide what is worth remembering with the designers.",
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "llm_q4",
+  "kind": "follow_up",
+  "answer": "It's mostly a product question, you have to decide what is worth remembering with the designers. On the technical side, I'd write the preferences to a database and read them back into the prompt at the next visit. The user must agree and be able to delete them.",
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_met": [
+   "inject",
+   "privacy",
+   "store"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "inject",
+    "privacy",
+    "store"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_q4",
+  "kind": "misconception",
+  "answer": "Just keep using the same model. Each conversation updates its knowledge of the user, so after a month it will remember the preferences without any storage.",
+  "criteria": [
+   "store",
+   "inject",
+   "privacy"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "context_is_memory"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "metrics_e1",
+  "kind": "exercise_right",
+  "answer": "9 out of the 12 that were flagged, that is 75%.",
+  "criteria": [
+   "value"
+  ],
+  "expected_met": [
+   "value"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "value"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_e1",
+  "kind": "exercise_wrong",
+  "answer": "9 out of 10, so 90%.",
+  "criteria": [
+   "value"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "precision_recall_swap"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "precision_recall_swap"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_e2",
+  "kind": "exercise_right",
+  "answer": "Zero. The accuracy is high only because the positive cases are rare, so I am not convinced.",
+  "criteria": [
+   "finds_none",
+   "not_convinced"
+  ],
+  "expected_met": [
+   "finds_none",
+   "not_convinced"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "finds_none",
+    "not_convinced"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "metrics_e2",
+  "kind": "exercise_wrong",
+  "answer": "The accuracy is very high, so yes, it is convincing and it must find nearly all of them.",
+  "criteria": [
+   "finds_none",
+   "not_convinced"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "accuracy_is_enough"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "accuracy_is_enough"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "overfitting_e1",
+  "kind": "exercise_right",
+  "answer": "B will do better on new data, I look at the validation score.",
+  "criteria": [
+   "choice",
+   "validation"
+  ],
+  "expected_met": [
+   "choice",
+   "validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "choice",
+    "validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "overfitting_e1",
+  "kind": "exercise_wrong",
+  "answer": "A, since it has the highest training score.",
+  "criteria": [
+   "choice",
+   "validation"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "train_score_trust"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "train_score_trust"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "overfitting_e2",
+  "kind": "exercise_right",
+  "answer": "The higher penalty gives both the smaller weights and the simpler model.",
+  "criteria": [
+   "smaller",
+   "simpler"
+  ],
+  "expected_met": [
+   "simpler",
+   "smaller"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "simpler",
+    "smaller"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "overfitting_e2",
+  "kind": "exercise_wrong",
+  "answer": "The lower penalty gives the simpler model, a high penalty makes the weights grow.",
+  "criteria": [
+   "smaller",
+   "simpler"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "regularisation_direction"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "regularisation_direction"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "leakage_e1",
+  "kind": "exercise_right",
+  "answer": "Only the training rows give the mean. The missing values of the test rows are filled with that training mean.",
+  "criteria": [
+   "train_only",
+   "reuse"
+  ],
+  "expected_met": [
+   "reuse",
+   "train_only"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "reuse",
+    "train_only"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_e1",
+  "kind": "exercise_wrong",
+  "answer": "The mean of the whole dataset, because more rows give a better mean.",
+  "criteria": [
+   "train_only",
+   "reuse"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "preprocess_before_split"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "preprocess_before_split"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "leakage_e2",
+  "kind": "exercise_right",
+  "answer": "I pick the winner on the validation set. The test set is used one single time, for the final score.",
+  "criteria": [
+   "validation",
+   "once"
+  ],
+  "expected_met": [
+   "once",
+   "validation"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "once",
+    "validation"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "leakage_e2",
+  "kind": "exercise_wrong",
+  "answer": "I look at the test set for each model and the best test score wins.",
+  "criteria": [
+   "validation",
+   "once"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "tuning_on_test"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "tuning_on_test"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "rag_e1",
+  "kind": "exercise_right",
+  "answer": "No change in the weights. The model sees a new document when the search puts it in the prompt.",
+  "criteria": [
+   "unchanged",
+   "prompt"
+  ],
+  "expected_met": [
+   "prompt",
+   "unchanged"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "prompt",
+    "unchanged"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_e1",
+  "kind": "exercise_wrong",
+  "answer": "The model was retrained on the new documents, so the weights changed.",
+  "criteria": [
+   "unchanged",
+   "prompt"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "rag_is_training"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "rag_is_training"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "rag_e2",
+  "kind": "exercise_right",
+  "answer": "The scores cannot decide. I would look for the official and most recent document.",
+  "criteria": [
+   "not_proof",
+   "check"
+  ],
+  "expected_met": [
+   "check",
+   "not_proof"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "check",
+    "not_proof"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "rag_e2",
+  "kind": "exercise_wrong",
+  "answer": "The highest similarity is the correct one, no check is needed.",
+  "criteria": [
+   "not_proof",
+   "check"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "similarity_is_truth"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "similarity_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "llm_e1",
+  "kind": "exercise_right",
+  "answer": "The answers are consistent, but nothing guarantees that they are true.",
+  "criteria": [
+   "repeatable",
+   "not_true"
+  ],
+  "expected_met": [
+   "not_true",
+   "repeatable"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "not_true",
+    "repeatable"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_e1",
+  "kind": "exercise_wrong",
+  "answer": "At temperature 0 the model does not make mistakes, so it guaranteed a correct date.",
+  "criteria": [
+   "repeatable",
+   "not_true"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "temperature_is_truth"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "temperature_is_truth"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ },
+ {
+  "question": "llm_e2",
+  "kind": "exercise_right",
+  "answer": "It cannot answer. The application had to include the name or the earlier messages in the second request.",
+  "criteria": [
+   "cannot",
+   "resend"
+  ],
+  "expected_met": [
+   "cannot",
+   "resend"
+  ],
+  "expected_misconceptions": [],
+  "expected_score": 1.0,
+  "probe": {
+   "score": 1.0,
+   "met": [
+    "cannot",
+    "resend"
+   ],
+   "misconceptions": [],
+   "corrections": []
+  },
+  "rubric_prompt": 1.0
+ },
+ {
+  "question": "llm_e2",
+  "kind": "exercise_wrong",
+  "answer": "The model learned the name in the first call, so it will answer correctly.",
+  "criteria": [
+   "cannot",
+   "resend"
+  ],
+  "expected_met": [],
+  "expected_misconceptions": [
+   "context_is_memory"
+  ],
+  "expected_score": 0.0,
+  "probe": {
+   "score": 0.0,
+   "met": [],
+   "misconceptions": [
+    "context_is_memory"
+   ],
+   "corrections": []
+  },
+  "rubric_prompt": 0.0
+ }
+]

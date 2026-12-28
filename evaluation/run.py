@@ -39,9 +39,9 @@ FAILURE_RATES = (0.1, 0.3, 0.6, 1.0)
 WORKERS = 6
 # The free tier allows 500 calls a day for each model. Development used up the quota of the first,
 # so the test examples were run with a model that had no part in the adjustments.
-# "results/test" keeps the run made with the frozen prompts and rules. It revealed a defect in the
-# guardrail, so the runs made after this correction go to another folder.
-FOLDERS = {"dev": "dev", "test": "test_after_fix"}
+# "results/test" keeps the run made with the frozen prompts and rules. The runs made with the
+# current code, after the corrections that followed, go to another folder.
+FOLDERS = {"dev": "dev", "test": "test_final"}
 MODELS = {"dev": "gemini-3.5-flash-lite", "test": "gemini-3.1-flash-lite"}
 
 

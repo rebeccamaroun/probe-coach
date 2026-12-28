@@ -8,12 +8,13 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 HERE = Path(__file__).parent
 SUMMARY = HERE.parent / "evaluation" / "results" / "test" / "summary.json"
-BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e4e4e4"
-PALE_BLUE, PALE_ORANGE, PALE_GRAY = "#e3effc", "#fdeade", "#f1f1f1"
+# Colours of the application theme.
+RUST, TEAL, INK, MUTED, GRID = "#c2410c", "#008a7b", "#1f1a14", "#6b6359", "#e5ddcf"
+SAND, PALE_RUST, PALE_TEAL = "#f0eadf", "#f7dcc8", "#d5ebe7"
 plt.rcParams |= {"font.family": "Segoe UI", "font.size": 10, "text.color": INK}
 
 
-def box(axes, x, y, title, detail="", *, fill=PALE_BLUE, width=1.7, height=0.78):
+def box(axes, x, y, title, detail="", *, fill=SAND, width=1.7, height=0.78):
     axes.add_patch(
         FancyBboxPatch(
             (x - width / 2, y - height / 2), width, height,
@@ -47,22 +48,22 @@ def canvas(width, height, x_max, y_max):
 
 def save(figure, name):
     (HERE / "figures").mkdir(exist_ok=True)
-    figure.savefig(HERE / "figures" / name, dpi=220, bbox_inches="tight", facecolor="white")
+    figure.savefig(HERE / "figures" / name, dpi=220, bbox_inches="tight", transparent=True)
     plt.close(figure)
 
 
 def draw_workflow():
     figure, axes = canvas(9.2, 4.3, 11.2, 5.2)
-    box(axes, 1.0, 4.2, "diagnose", "1 question per topic")
-    box(axes, 1.0, 2.6, "interview", "weakest topic first")
-    box(axes, 3.7, 3.4, "ask", "waits for the answer", fill=PALE_ORANGE)
-    box(axes, 6.2, 3.4, "screen", "guardrail, no model")
-    box(axes, 8.6, 3.4, "assess", "rubric and calculator")
-    box(axes, 8.6, 1.7, "adapt", "rules, no model")
+    box(axes, 1.0, 4.2, "diagnose", "1 question per topic", fill=PALE_TEAL)
+    box(axes, 1.0, 2.6, "interview", "weakest topic first", fill=PALE_TEAL)
+    box(axes, 3.7, 3.4, "ask", "waits for the answer", fill=PALE_RUST)
+    box(axes, 6.2, 3.4, "screen", "filter, no model", fill=PALE_TEAL)
+    box(axes, 8.6, 3.4, "assess", "model, then checks")
+    box(axes, 8.6, 1.7, "adapt", "rules, no model", fill=PALE_TEAL)
     box(axes, 6.2, 1.7, "follow_up", "one question")
     box(axes, 6.2, 0.5, "explain", "course notes")
     box(axes, 3.7, 0.5, "practise", "easier exercise")
-    box(axes, 1.0, 0.9, "report", "strengths, gaps", fill=PALE_GRAY)
+    box(axes, 1.0, 0.9, "report", "no model", fill=PALE_TEAL)
     arrow(axes, (1.85, 4.1), (2.85, 3.62))
     arrow(axes, (1.85, 2.7), (2.85, 3.2))
     arrow(axes, (1.0, 3.81), (1.0, 2.99), "all topics seen", at=(1.1, 3.4), align="left")
@@ -87,11 +88,11 @@ def draw_workflow():
 def draw_architecture():
     figure, axes = canvas(9.2, 3.6, 11.2, 4.4)
     rows = [
-        (3.95, PALE_GRAY, "Interface", ["Streamlit app", "Notebooks", "Evaluation scripts"]),
-        (3.05, PALE_BLUE, "Control", ["Session", "LangGraph workflow", "Adaptation rules"]),
-        (2.15, PALE_BLUE, "Skills", ["Grade", "Follow up", "Explain", "Exercise", "Report"]),
-        (1.25, PALE_BLUE, "Services", ["Validated client", "Tool registry", "Traces"]),
-        (0.35, PALE_ORANGE, "Resources",
+        (3.95, SAND, "Interface", ["Streamlit app", "Notebooks", "Evaluation scripts"]),
+        (3.05, SAND, "Control", ["Session", "LangGraph workflow", "Adaptation rules"]),
+        (2.15, SAND, "Skills", ["Grade", "Follow up", "Explain", "Exercise", "Report"]),
+        (1.25, SAND, "Services", ["Validated client", "Tool registry", "Traces"]),
+        (0.35, PALE_RUST, "Resources",
          ["Gemini, Ollama, replay", "Calculator, note search", "Course content", "SQLite"]),
     ]  # fmt: skip
     for y, fill, layer, items in rows:
@@ -104,55 +105,31 @@ def draw_architecture():
     save(figure, "architecture.png")
 
 
-def draw_comparison(summary):
-    """Probe against its two references, on the test examples."""
-    interviews, grading = summary["interviews"], summary["grading"]
-    panels = [
-        ("Adaptation", "Fixed list", [
-            ("Weak topics\nfound (F1)", interviews["weak_topics"]["probe"]["f1"],
-             interviews["weak_topics"]["fixed_list"]["f1"]),
-            ("Interview questions\non weak topics",
-             interviews["interview_questions_on_weak_topics"]["probe"]["value"],
-             interviews["interview_questions_on_weak_topics"]["fixed_list"]["value"]),
-            ("Misconceptions\nseen twice",
-             interviews["misconceptions_confirmed_twice"]["probe"]["value"],
-             interviews["misconceptions_confirmed_twice"]["fixed_list"]["value"]),
-        ]),
-        ("Grading", "Simple prompt", [
-            (label, grading["probe"][key]["value"], grading["simple_prompt"][key]["value"])
-            for label, key in [
-                ("Correct\nverdicts", "correct_verdicts"),
-                ("Insufficient answers\naccepted", "insufficient_answers_accepted"),
-                ("Good answers\nrejected", "good_answers_rejected"),
-            ]
-        ]),
-    ]  # fmt: skip
-    figure, both = plt.subplots(1, 2, figsize=(9.2, 3.1), sharey=True)
-    for axes, (title, reference, groups) in zip(both, panels, strict=True):
-        for index, (_, ours, other) in enumerate(groups):
-            for shift, value, color in ((-0.17, ours, BLUE), (0.17, other, ORANGE)):
-                axes.bar(index + shift, 100 * value, width=0.31, color=color)
-                axes.text(
-                    index + shift, 100 * value + 2, f"{100 * value:.0f}%", ha="center", size=9
-                )
-        axes.set_xticks(range(len(groups)), [group[0] for group in groups], size=9)
-        axes.set_title(title, loc="left", weight="bold", size=11, pad=26)
-        axes.set(ylim=(0, 112), yticks=[0, 25, 50, 75, 100])
-        axes.yaxis.set_major_formatter("{x:.0f}%")
-        axes.grid(axis="y", color=GRID, linewidth=0.8)
-        axes.set_axisbelow(True)
-        axes.tick_params(length=0, colors=INK)
-        axes.tick_params(axis="y", labelcolor=MUTED)
-        axes.spines[:].set_visible(False)
-        handles = [plt.Rectangle((0, 0), 1, 1, color=color) for color in (BLUE, ORANGE)]
-        axes.legend(handles, ["Probe", reference], ncols=2, frameon=False, loc="lower left",
-                    bbox_to_anchor=(-0.02, 1.0), handlelength=0.9, handleheight=0.9)  # fmt: skip
-    figure.tight_layout(w_pad=2.5)
-    save(figure, "comparison.png")
+def draw_adaptation(interviews):
+    """Probe against the fixed list of questions, on the simulated test candidates."""
+    groups = [
+        ("Weak topics found (F1)", "weak_topics", "f1"),
+        ("Interview questions on weak topics", "interview_questions_on_weak_topics", "value"),
+        ("Misconceptions seen twice", "misconceptions_confirmed_twice", "value"),
+    ]
+    figure, axes = plt.subplots(figsize=(9.2, 2.7))
+    for index, (_, key, field) in enumerate(groups):
+        for shift, system, color in ((-0.18, "probe", RUST), (0.18, "fixed_list", TEAL)):
+            value = 100 * interviews[key][system][field]
+            axes.barh(index + shift, value, height=0.32, color=color)
+            axes.text(value + 1, index + shift, f"{value:.0f}%", va="center", size=9.5)
+    axes.set_yticks(range(len(groups)), [group[0] for group in groups], size=10)
+    axes.invert_yaxis()
+    axes.set(xlim=(0, 106), xticks=[])
+    axes.tick_params(length=0, colors=INK)
+    axes.spines[:].set_visible(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=color) for color in (RUST, TEAL)]
+    axes.legend(handles, ["Probe", "Fixed list"], ncols=2, frameon=False, loc="lower left",
+                bbox_to_anchor=(-0.01, 1.0), handlelength=0.9, handleheight=0.9)  # fmt: skip
+    save(figure, "adaptation.png")
 
 
 if __name__ == "__main__":
     draw_workflow()
     draw_architecture()
-    if SUMMARY.exists():
-        draw_comparison(json.loads(SUMMARY.read_text("utf-8")))
+    draw_adaptation(json.loads(SUMMARY.read_text("utf-8"))["interviews"])

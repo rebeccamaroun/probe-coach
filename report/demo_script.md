@@ -32,12 +32,18 @@ ready for questions. Each member presents the part of the project they are respo
   `repeated_misconception` and `recovered`, with their reasons.
 - Show a `grade_answer` line, then the calculator and the score that follow it.
 
-## Part 4. When the model is down (1 minute, François-Louis)
+## Part 4. When the network is down (1 minute, François-Louis)
 
-- In the notebook, run the last cell. The interview reaches its report, and no answer gets an invented
-  grade.
+- Start a live interview with Gemini and answer the first question.
+- Turn the Wi-Fi off and answer the second one. After a few seconds, Probe says that it could not grade
+  the answer, and asks the next question.
+- Turn the Wi-Fi on again and continue. The ungraded answer does not count in the report.
+- Without a key, run the last cell of the notebook instead: every call fails, and the interview still
+  reaches its report.
 
 ## Part 5. Results and limits (1 minute, François-Louis)
 
-- Open **Evaluation** and compare Probe with the fixed list and with the simple prompt.
+- Open **Evaluation** and compare Probe with the fixed list. This is where it makes a difference.
+- Compare the graders. A single prompt that knows the rubric does as well on clean answers, but it often
+  gets partly right answers wrong.
 - Finish with the main limit: simulated candidates do not show that people learn better.

@@ -69,10 +69,6 @@ class FakeProvider:
         numbers = [int(n) for n in re.findall(r"\d+", request.prompt)]
         return json.dumps(dict(zip(names, numbers, strict=True)))
 
-    @staticmethod
-    def _write_report(request: LLMRequest) -> str:
-        return json.dumps({"text": "Good work, keep going."})
-
 
 class BrokenProvider:
     model = "broken"

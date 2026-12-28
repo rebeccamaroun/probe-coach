@@ -51,7 +51,7 @@ Four ideas shape the code:
    and quotes it. The application checks the quotes, computes the score and applies the rules of
    `policy.py` to choose the next step.
 2. **Numbers come from a calculator.** Expected values, comparisons and scores never come from the
-   model.
+   model. The final report is assembled from the grades, without a model.
 3. **Everything generated has a check and a fallback.** An explanation must cite the course notes. An
    exercise must keep the numbers of its template. Otherwise Probe shows a text prepared in advance.
 4. **Every step leaves a trace.** Decisions, tool calls, model calls and incidents are visible in the
@@ -81,26 +81,33 @@ Four ideas shape the code:
 uv run pytest
 uv run python -m evaluation.run          # replays the recorded model answers
 uv run python -m evaluation.run --live   # calls the model for the answers not recorded yet
+uv run python -m evaluation.compare_graders   # Probe against a prompt that knows the rubric
 ```
 
-The evaluation uses 24 simulated candidates (8 for development, 16 for test) and 250 annotated answers
-(125 for each split). Each folder of `evaluation/results/` holds the raw outputs, the traces and the
+The evaluation uses 24 simulated candidates (8 for development, 16 for test), 250 annotated answers
+(125 for each split) and 50 answers that are only partly right. Each folder of `evaluation/results/` holds the raw outputs, the traces and the
 metrics of one run:
 
 | Folder | Version of the code |
 |---|---|
 | `dev` | Development examples, used to adjust prompts and rules |
 | `test` | Test examples with the frozen version. These are the results to quote |
-| `test_after_fix` | The same test examples after the correction of a guardrail that blocked good answers |
+| `test_final` | The same test examples with the current code, after the correction of a filter that blocked good answers |
+| `graders` | Second test of the grading, on clean and partly right answers, for each model |
 
 Main results on the test examples:
 
 | Measure | Probe | Reference |
 |---|---|---|
-| Correct pass or fail decisions | 124 of 125 | 112 of 125 (simple prompt) |
+| Correct decisions, clean answers | 125 of 125 | 114 of 125 (one prompt with the rubric) |
+| Correct decisions, partly right answers | 49 of 50 | 37 of 50 (one prompt with the rubric) |
 | Weak topics found (F1) | 0.92 | 0.61 (fixed list) |
 | Interview questions on weak topics | 62% | 24% (fixed list) |
 | Candidates with exactly the expected explanations | 15 of 16 | not applicable |
+
+The first two lines use gemini-3.5-flash-lite, the others gemini-3.1-flash-lite. On clean answers the
+gap depends on the model: with the second one, the prompt with the rubric made no error in an exploratory
+run. The report discusses this comparison.
 
 To add a question, edit the file of its topic in `data/questions/`, then add its annotated answers in
 `evaluation/answers/`. The content is validated when it is loaded.

@@ -59,7 +59,7 @@
    "to_revise": [],
    "reading": [],
    "ungraded": 0,
-   "coach_note": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+   "coach_note": "You covered every expected point on the questions asked."
   },
   "transcript": [
    {
@@ -489,13 +489,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+    "text": "You covered every expected point on the questions asked."
    }
   ],
-  "llm_calls": 12,
+  "llm_calls": 11,
   "llm_errors": {},
-  "input_tokens": 6424,
-  "output_tokens": 1587,
+  "input_tokens": 6283,
+  "output_tokens": 1521,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -576,7 +576,7 @@
     "metrics.confusion_matrix"
    ],
    "ungraded": 0,
-   "coach_note": "Thank you for the session today. Your deep understanding of retrieval augmented generation is a real strength. You successfully corrected your earlier confusion regarding precision and recall. Your immediate priority is to focus on classification metrics and practice applying them correctly. Keep up the steady effort as you continue preparing."
+   "coach_note": "You corrected this during the interview: swapping precision and recall. Your lowest score was 20%, on this question: “How would you explain the difference between precision and recall to a product manager?” Read the notes below, then answer it again out loud."
   },
   "transcript": [
    {
@@ -1050,13 +1050,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for the session today. Your deep understanding of retrieval augmented generation is a real strength. You successfully corrected your earlier confusion regarding precision and recall. Your immediate priority is to focus on classification metrics and practice applying them correctly. Keep up the steady effort as you continue preparing."
+    "text": "You corrected this during the interview: swapping precision and recall. Your lowest score was 20%, on this question: “How would you explain the difference between precision and recall to a product manager?” Read the notes below, then answer it again out loud."
    }
   ],
-  "llm_calls": 16,
+  "llm_calls": 15,
   "llm_errors": {},
-  "input_tokens": 7505,
-  "output_tokens": 1897,
+  "input_tokens": 7362,
+  "output_tokens": 1837,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -1138,7 +1138,7 @@
     "rag.vs_finetuning"
    ],
    "ungraded": 0,
-   "coach_note": "Thank you for the session today. You showed a strong understanding of language model fundamentals. Your first priority for growth is to study retrieval-augmented generation and revise your thinking regarding how it works since RAG does not train the model. Keep practicing these concepts and you will make great progress."
+   "coach_note": "Your lowest score was 0%, on this question: “Describe what happens in a RAG system between the user's question and the answer. Does the language model learn from the documents, and can we trust whatever is retrieved?” Read the notes below, then answer it again out loud."
   },
   "transcript": [
    {
@@ -1669,13 +1669,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for the session today. You showed a strong understanding of language model fundamentals. Your first priority for growth is to study retrieval-augmented generation and revise your thinking regarding how it works since RAG does not train the model. Keep practicing these concepts and you will make great progress."
+    "text": "Your lowest score was 0%, on this question: “Describe what happens in a RAG system between the user's question and the answer. Does the language model learn from the documents, and can we trust whatever is retrieved?” Read the notes below, then answer it again out loud."
    }
   ],
-  "llm_calls": 18,
+  "llm_calls": 17,
   "llm_errors": {},
-  "input_tokens": 8598,
-  "output_tokens": 2317,
+  "input_tokens": 8453,
+  "output_tokens": 2251,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -1739,7 +1739,7 @@
    "to_revise": [],
    "reading": [],
    "ungraded": 0,
-   "coach_note": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+   "coach_note": "Your lowest score was 75%, on this question: “A fraud model is tested on 1,000 transactions, 20 of them fraudulent. It raises 25 alerts and 10 of these are real frauds. What is its precision, and is its accuracy of 97.5% good news?” Answer it again out loud."
   },
   "transcript": [
    {
@@ -2280,13 +2280,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+    "text": "Your lowest score was 75%, on this question: “A fraud model is tested on 1,000 transactions, 20 of them fraudulent. It raises 25 alerts and 10 of these are real frauds. What is its precision, and is its accuracy of 97.5% good news?” Answer it again out loud."
    }
   ],
-  "llm_calls": 34,
+  "llm_calls": 33,
   "llm_errors": {},
-  "input_tokens": 15221,
-  "output_tokens": 2799,
+  "input_tokens": 15080,
+  "output_tokens": 2733,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -2364,7 +2364,7 @@
     "llm.next_token"
    ],
    "ungraded": 0,
-   "coach_note": "Thank you for the session today. You showed a strong grasp of classification metrics. Your first priority moving forward is to study language model fundamentals. Keep practicing and reviewing these concepts to build a solid foundation."
+   "coach_note": "You corrected this during the interview: thinking that temperature 0 guarantees the truth. Your lowest score was 0%, on this question: “A team sets the temperature to 0 and expects a chatbot that never invents facts and remembers every customer. What do you tell them?” Read the notes below, then answer it again out loud."
   },
   "transcript": [
    {
@@ -2834,13 +2834,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for the session today. You showed a strong grasp of classification metrics. Your first priority moving forward is to study language model fundamentals. Keep practicing and reviewing these concepts to build a solid foundation."
+    "text": "You corrected this during the interview: thinking that temperature 0 guarantees the truth. Your lowest score was 0%, on this question: “A team sets the temperature to 0 and expects a chatbot that never invents facts and remembers every customer. What do you tell them?” Read the notes below, then answer it again out loud."
    }
   ],
-  "llm_calls": 13,
+  "llm_calls": 12,
   "llm_errors": {},
-  "input_tokens": 6270,
-  "output_tokens": 1547,
+  "input_tokens": 6124,
+  "output_tokens": 1498,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -2906,7 +2906,7 @@
    "to_revise": [],
    "reading": [],
    "ungraded": 0,
-   "coach_note": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+   "coach_note": "Your lowest score was 50%, on this question: “A fraud model is tested on 1,000 transactions, 20 of them fraudulent. It raises 25 alerts and 10 of these are real frauds. What is its precision, and is its accuracy of 97.5% good news?” Answer it again out loud."
   },
   "transcript": [
    {
@@ -3338,13 +3338,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+    "text": "Your lowest score was 50%, on this question: “A fraud model is tested on 1,000 transactions, 20 of them fraudulent. It raises 25 alerts and 10 of these are real frauds. What is its precision, and is its accuracy of 97.5% good news?” Answer it again out loud."
    }
   ],
-  "llm_calls": 12,
+  "llm_calls": 11,
   "llm_errors": {},
-  "input_tokens": 6435,
-  "output_tokens": 1669,
+  "input_tokens": 6294,
+  "output_tokens": 1603,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -3435,7 +3435,7 @@
     "leakage.definition"
    ],
    "ungraded": 0,
-   "coach_note": "Thank you for the session today. Your strong understanding of language model fundamentals is a clear asset for your technical growth. Moving forward, your immediate priority is to focus on mastering overfitting and regularisation. Keep applying these concepts carefully to improve your overall preparation and ensure your models perform reliably on unseen data."
+   "coach_note": "You corrected this during the interview: judging a model on its training score and tuning on the test set. Your lowest score was 0%, on this question: “A model reaches 99% on the training set and 72% on the validation set. What is happening, and would you strengthen or weaken the regularisation?” Read the notes below, then answer it again out loud."
   },
   "transcript": [
    {
@@ -3990,15 +3990,15 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for the session today. Your strong understanding of language model fundamentals is a clear asset for your technical growth. Moving forward, your immediate priority is to focus on mastering overfitting and regularisation. Keep applying these concepts carefully to improve your overall preparation and ensure your models perform reliably on unseen data."
+    "text": "You corrected this during the interview: judging a model on its training score and tuning on the test set. Your lowest score was 0%, on this question: “A model reaches 99% on the training set and 72% on the validation set. What is happening, and would you strengthen or weaken the regularisation?” Read the notes below, then answer it again out loud."
    }
   ],
-  "llm_calls": 22,
+  "llm_calls": 21,
   "llm_errors": {
    "invalid_output": 1
   },
-  "input_tokens": 9982,
-  "output_tokens": 2585,
+  "input_tokens": 9831,
+  "output_tokens": 2517,
   "fallbacks": 0,
   "ungraded": 0
  },
@@ -4062,7 +4062,7 @@
    "to_revise": [],
    "reading": [],
    "ungraded": 0,
-   "coach_note": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+   "coach_note": "You covered every expected point on the questions asked."
   },
   "transcript": [
    {
@@ -4503,13 +4503,13 @@
    {
     "role": "coach",
     "kind": "report",
-    "text": "Thank you for your time today. You showed a strong command of language model fundamentals during our discussion. Your primary focus moving forward should be on maintaining this high standard and continuing to apply your deep knowledge effectively across all machine learning concepts. Keep up the excellent work and continue refining your expertise."
+    "text": "You covered every expected point on the questions asked."
    }
   ],
-  "llm_calls": 12,
+  "llm_calls": 11,
   "llm_errors": {},
-  "input_tokens": 6424,
-  "output_tokens": 1587,
+  "input_tokens": 6283,
+  "output_tokens": 1521,
   "fallbacks": 0,
   "ungraded": 0
  }
