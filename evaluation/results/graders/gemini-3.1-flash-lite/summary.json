@@ -1,0 +1,68 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "partly_right": {
+  "answers": 50,
+  "graded_by_all": 44,
+  "probe": {
+   "correct_verdicts": {
+    "value": 0.9773,
+    "hits": 43,
+    "total": 44
+   },
+   "insufficient_answers_accepted": {
+    "value": 0.0323,
+    "hits": 1,
+    "total": 31
+   },
+   "good_answers_rejected": {
+    "value": 0.0,
+    "hits": 0,
+    "total": 13
+   },
+   "criterion_agreement": {
+    "value": 0.9912,
+    "hits": 113,
+    "total": 114
+   },
+   "false_misconceptions": 0
+  },
+  "rubric_prompt": {
+   "correct_verdicts": {
+    "value": 0.6364,
+    "hits": 28,
+    "total": 44
+   },
+   "insufficient_answers_accepted": {
+    "value": 0.2903,
+    "hits": 9,
+    "total": 31
+   },
+   "good_answers_rejected": {
+    "value": 0.5385,
+    "hits": 7,
+    "total": 13
+   }
+  },
+  "simple_prompt": {
+   "correct_verdicts": {
+    "value": 0.7273,
+    "hits": 32,
+    "total": 44
+   },
+   "insufficient_answers_accepted": {
+    "value": 0.3226,
+    "hits": 10,
+    "total": 31
+   },
+   "good_answers_rejected": {
+    "value": 0.1538,
+    "hits": 2,
+    "total": 13
+   }
+  }
+ },
+ "clean": {
+  "answers": 125,
+  "graded_by_all": 0
+ }
+}

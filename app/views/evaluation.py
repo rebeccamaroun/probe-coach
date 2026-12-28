@@ -7,7 +7,9 @@ import streamlit as st
 
 from probe.config import ROOT
 
-SUMMARY = ROOT / "evaluation" / "results" / "test" / "summary.json"
+RESULTS = ROOT / "evaluation" / "results"
+SUMMARY = RESULTS / "test" / "summary.json"
+GRADERS = RESULTS / "graders" / "gemini-3.5-flash-lite" / "summary.json"
 
 
 def percent(rate: dict) -> str:
@@ -47,24 +49,38 @@ st.dataframe(
     hide_index=True,
 )
 
-st.subheader("Rubric grading and a simple prompt")
-rows = [
-    ("Correct pass or fail verdicts", "correct_verdicts"),
-    ("Wrong answers accepted", "wrong_answers_accepted"),
-    ("Good answers rejected", "good_answers_rejected"),
-]
+st.subheader("Correct pass or fail verdicts")
+graders = json.loads(GRADERS.read_text("utf-8"))
+systems = {
+    "Probe": "probe",
+    "One prompt with the rubric": "rubric_prompt",
+    "One prompt with the question only": "simple_prompt",
+}
 st.dataframe(
     pd.DataFrame(
         [
             {
-                "Measure": label,
-                "Probe": percent(grading["probe"][key]),
-                "Simple prompt": percent(grading["simple_prompt"][key]),
+                "Grader": label,
+                f"Clean answers, {summary['model']}": percent(grading[key]["correct_verdicts"])
+                if key in grading
+                else "not run",
+                f"Clean answers, {graders['model']}": percent(
+                    graders["clean"][key]["correct_verdicts"]
+                )
+                if key in graders["clean"]
+                else "not run",
+                f"Partly right answers, {graders['model']}": percent(
+                    graders["partly_right"][key]["correct_verdicts"]
+                ),
             }
-            for label, key in rows
+            for label, key in systems.items()
         ]
     ),
     hide_index=True,
+)
+st.caption(
+    "On clean answers, a prompt that knows the rubric is a strong reference. It is much less "
+    "reliable when an answer is only partly right."
 )
 
 st.subheader("When the model fails")

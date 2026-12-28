@@ -78,6 +78,8 @@ def summarise(rows: list[dict[str, Any]], threshold: float) -> dict[str, Any]:
     """Verdicts of each system, on the answers that all of them graded."""
     systems = [key for key in ("probe", "rubric_prompt", "simple_prompt") if key in rows[0]]
     graded = [row for row in rows if all(row[system] is not None for system in systems)]
+    if not graded:
+        return {"answers": len(rows), "graded_by_all": 0}
     good = [row for row in graded if row["expected_score"] >= threshold]
     bad = [row for row in graded if row["expected_score"] < threshold]
 

@@ -38,7 +38,7 @@ def run_fixed_list(
     return grades
 
 
-class PromptGrade(BaseModel):
+class SimpleGrade(BaseModel):
     score: int = Field(ge=0, le=10)
     feedback: str
 
@@ -59,7 +59,7 @@ def grade_simply(item: AnnotatedAnswer, llm: LLMClient) -> float:
         "simple_grade",
         system=SIMPLE_SYSTEM,
         prompt=f"Question: {item.question.text}\n\nAnswer: {text}",
-        output=PromptGrade,
+        output=SimpleGrade,
     )
     return result.score / 10
 
@@ -75,6 +75,6 @@ def grade_with_rubric_prompt(item: AnnotatedAnswer, llm: LLMClient) -> float:
             f"Question: {item.question.text}\n\nRubric:\n{rubric}\n\n"
             f"Reference: {item.question.reference}\n\nAnswer: {text}"
         ),
-        output=PromptGrade,
+        output=SimpleGrade,
     )
     return result.score / 10
