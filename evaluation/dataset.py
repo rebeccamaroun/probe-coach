@@ -120,3 +120,18 @@ def annotated_answers(content: Content, split: Split) -> list[AnnotatedAnswer]:
             )
         )
     return items
+
+
+def partial_answers(content: Content) -> list[AnnotatedAnswer]:
+    """Answers that cover some of the criteria only, in spoken style. Two for each question."""
+    raw = yaml.safe_load((HERE / "answers_partial.yaml").read_text("utf-8"))
+    return [
+        AnnotatedAnswer(
+            question=content.questions[question_id],
+            kind="partial",
+            text=answer["text"],
+            met=set(answer["met"]),
+        )
+        for question_id, answers in raw.items()
+        for answer in answers
+    ]

@@ -1,6 +1,11 @@
 import pytest
 
-from evaluation.dataset import annotated_answers, answer_bank, load_candidates
+from evaluation.dataset import (
+    annotated_answers,
+    answer_bank,
+    load_candidates,
+    partial_answers,
+)
 from probe.calculator import ConfusionCounts, classification_metrics, same_value
 
 
@@ -49,3 +54,11 @@ def test_candidates_are_consistent(content):
         assert set(candidate.misconceptions) | set(candidate.slips) <= set(content.misconceptions)
         assert set(candidate.topics) | candidate.expected.weak <= set(content.topics)
         assert candidate.expected.recovered <= candidate.expected.remediate
+
+
+def test_partial_answers_are_really_partial(content):
+    items = partial_answers(content)
+    assert {item.question.id for item in items} == set(content.questions)
+    for item in items:
+        assert item.met < {criterion.id for criterion in item.question.criteria}
+        assert item.met

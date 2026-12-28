@@ -1,0 +1,78 @@
+# Test answers that are only partly right, written like someone who speaks: hesitations, shortcuts,
+# informal words. They hold no misconception. "met" lists the criteria covered. They were written and
+# annotated after the first test, with the grading prompt already frozen, before any model saw them.
+metrics_d1:
+  - {met: [value, baseline], text: "I'd say 0.4 for the precision. And the 97.5, hmm, not really good news, with so few frauds you get 98 by never flagging anything."}
+  - {met: [denominator, baseline], text: "So for precision I only look at the alerts it raised, that's what goes at the bottom. I'd need a minute for the figure. The accuracy doesn't impress me, fraud is 2% of the data so saying no every time does better."}
+metrics_q1:
+  - {met: [precision, recall], text: "Precision: when the model says yes, how often is it right. Recall: of all the ones we should have caught, how many did we catch. That's the way I'd put it."}
+  - {met: [recall, example], text: "Take a cancer screening. Recall is how many of the sick people we actually detect, that's the one I would explain first. Precision is, hmm, the other side of it, I always need to look it up."}
+metrics_q2:
+  - {met: [value], text: "That's 30 over 40, so 75%. What it means for them exactly, I'm not sure how to put it."}
+  - {met: [meaning], text: "I don't have the number in my head, but the point is that some ill people go home thinking they're fine, ten of them here."}
+metrics_q3:
+  - {met: [baseline], text: "Well, 95% is what you get by saying nobody will leave, so your model may have learned nothing at all."}
+  - {met: [metric], text: "I'd ask for something else, like the recall and the precision on the people who do leave. I just don't like accuracy much."}
+metrics_q4:
+  - {met: [recall_priority, threshold], text: "Missing a defect costs a lot, so recall first. Then I'd bring the threshold down until almost nothing gets through."}
+  - {met: [recall_priority, tradeoff], text: "I'd go for recall on the defects, since missing one is what hurts. We'll throw away some good parts for nothing, that's the price. For the threshold I don't really know how people pick it."}
+overfitting_d1:
+  - {met: [diagnosis, direction], text: "It learned the training set by heart, so overfitting. I'd put more regularisation, that's the usual thing to do."}
+  - {met: [diagnosis], text: "99 against 72, that's a big gap, so it's overfitting, it doesn't generalise. For the regularisation, honestly I never remember which way to go."}
+overfitting_q1:
+  - {met: [not_enough], text: "No, I wouldn't. A perfect training score on its own tells me nothing, it could just have learned the rows by heart."}
+  - {met: [held_out], text: "Maybe. First show me what it does on a test set it has never seen, then we can talk about deploying."}
+overfitting_q2:
+  - {met: [choice, validation], text: "B. 86 on validation beats 80, and that's the number I care about."}
+  - {met: [choice, gap], text: "I'd take B I think. A loses 18 points as soon as it leaves the training set, that smells like overfitting."}
+overfitting_q3:
+  - {met: [shrinks], text: "It adds a cost on big weights so they get pulled towards zero. If you push it too far, hmm, I guess something bad happens but I couldn't tell you what."}
+  - {met: [too_strong], text: "I forgot the formula. What I know is that if you set it too high the model gets too simple and starts to underfit."}
+overfitting_q4:
+  - {met: [diagnosis, refuses], text: "I'd say no. It's bad on both sets, so it's underfitting, and more regularisation would only make that worse."}
+  - {met: [refuses, remedy], text: "Please don't, that would hurt even more. I'd rather try a bigger model or better features."}
+leakage_d1:
+  - {met: [split_first, tune_validation], text: "Split first. Then I fit the scaler on the train part, and I pick the hyperparameters with cross-validation on it. Then I give the score."}
+  - {met: [split_first, test_last], text: "I split, then the scaler sees only the training part. The test set stays in a drawer until the very end and I use it once. The tuning comes somewhere in between, I'm not sure on which data."}
+leakage_q1:
+  - {met: [reason], text: "Because otherwise the mean and the variance already contain the test rows, so the test isn't really unseen and the score looks better than it is."}
+  - {met: [apply], text: "You take the scaler fitted on train and just apply it as it is to the test, no refit. The why, people told me it's a rule, I never asked."}
+leakage_q2:
+  - {met: [leak], text: "The 20 features were picked by looking at all the rows, so the folds you validate on had a say in the choice. No surprise that the score is great."}
+  - {met: [fix], text: "I'd put the selection inside a pipeline so that it's done again in each fold on the training part. I just know it's the clean way, I can't really say what goes wrong otherwise."}
+leakage_q3:
+  - {met: [optimistic], text: "No, you picked the luckiest of 30 on that very test set, so the number is too good to be true."}
+  - {met: [fix], text: "I'd do it differently: choose between the 30 with cross-validation and keep a test set that nobody touches for the final number."}
+leakage_q4:
+  - {met: [chronological, validation], text: "Cut by date. Train on the first two years, compare the two models on the next six months, then the last six months are only there for the final score."}
+  - {met: [chronological, future], text: "No shuffle here! You train on the past and check on what comes after, because with a random split the model would see March to guess February."}
+rag_d1:
+  - {met: [pipeline, no_training], text: "The question gets embedded, we look for the closest passages and paste them in the prompt, then the model writes the answer. It doesn't learn anything, its weights stay the same."}
+  - {met: [pipeline, check], text: "We search for the passages closest to the question and add them to the prompt. And no, don't trust them blindly, you can get an old or off-topic one. For the learning part I'm not sure."}
+rag_q1:
+  - {met: [rag, finetuning], text: "RAG puts documents we fetched in the prompt and the model stays as it is. With fine-tuning you keep training, so the weights move."}
+  - {met: [finetuning, usage], text: "Fine-tuning means training it a bit more on your own examples, so the weights change, good if you want a certain tone. RAG I've heard of, something with documents."}
+rag_q2:
+  - {met: [index, no_training], text: "Each week I re-embed the policies that changed and update the index. Training cost is zero, the model isn't touched."}
+  - {met: [index, stale], text: "You index the new version every week, and you take the old one out, otherwise it may quote last month's rule. The training cost, no idea."}
+rag_q3:
+  - {met: [meaning], text: "Not safely, no. 0.92 only says that it talks about the same thing, it may still be false or miss the question."}
+  - {met: [check], text: "I'd look at the source and the date first, and maybe put a reranker behind. I'm not sure how to read the 0.92 itself."}
+rag_q4:
+  - {met: [retrieval, generation], text: "First I open the chunks and see if the right answer is in there at all. If it is, then I compare what the model wrote with them, maybe it made something up."}
+  - {met: [retrieval, dataset], text: "I'd check whether the chunks really contain the answer, never mind the scores. And I'd do it on fifty questions where we know the right document, to get a recall at 5."}
+llm_d1:
+  - {met: [temperature, memory], text: "Zero only makes it say the same thing each time, and the same thing can be wrong. And it won't know the customers, each call starts from nothing."}
+  - {met: [memory, solution], text: "It keeps nothing from one call to the next, so for the customers you need a database next to it. On the temperature I'd have to check."}
+llm_q1:
+  - {met: [distribution], text: "It reshapes the probabilities of the next token before one is drawn. Which setting does what, I mix them up."}
+  - {met: [low_high], text: "Low, you get about the same careful answer every time. High, it varies a lot more, it can get weird. How it does that inside, no clue."}
+llm_q2:
+  - {met: [cause, grounding], text: "It learned to write what sounds likely, not to check whether it's true. So I'd give it real documents to answer from, with RAG."}
+  - {met: [grounding, control], text: "Why, I couldn't explain properly. To reduce it I'd plug it on our own documents, and let it say I don't know when it finds nothing."}
+llm_q3:
+  - {met: [resend], text: "There's no magic, the app sends the whole conversation again every time you write something."}
+  - {met: [limit], text: "I'm not sure how it does it. But there's a maximum size, the context window, and when the chat gets too long the oldest part doesn't fit any more."}
+llm_q4:
+  - {met: [store, inject], text: "A table with the preferences of each user, and when they come back I read the useful ones and put them in the prompt."}
+  - {met: [store, privacy], text: "I'd save them in a database for each user, and they must be able to see them and delete them, with GDPR and all that. How the model then gets them, I haven't thought about it."}

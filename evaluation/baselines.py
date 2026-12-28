@@ -1,4 +1,4 @@
-"""Reference systems: a fixed list of questions, and a grader without rubric."""
+"""Reference systems: a fixed list of questions, and two graders made of a single prompt."""
 
 from pydantic import BaseModel, Field
 
@@ -38,13 +38,18 @@ def run_fixed_list(
     return grades
 
 
-class SimpleGrade(BaseModel):
+class PromptGrade(BaseModel):
     score: int = Field(ge=0, le=10)
     feedback: str
 
 
 SIMPLE_SYSTEM = """You are an interview coach for data and AI roles.
 Grade the candidate's answer from 0 to 10 and give short feedback."""
+
+
+RUBRIC_SYSTEM = """You are a strict interview coach for data and AI roles.
+Grade the answer from 0 to 10 with the rubric. The candidate passes from 7.
+A wrong belief caps the grade at 5."""
 
 
 def grade_simply(item: AnnotatedAnswer, llm: LLMClient) -> float:
@@ -54,6 +59,22 @@ def grade_simply(item: AnnotatedAnswer, llm: LLMClient) -> float:
         "simple_grade",
         system=SIMPLE_SYSTEM,
         prompt=f"Question: {item.question.text}\n\nAnswer: {text}",
-        output=SimpleGrade,
+        output=PromptGrade,
+    )
+    return result.score / 10
+
+
+def grade_with_rubric_prompt(item: AnnotatedAnswer, llm: LLMClient) -> float:
+    """The same single prompt with everything Probe knows: rubric, reference and pass mark."""
+    text = f"{item.text}\n{item.reply}" if item.reply else item.text
+    rubric = "\n".join(f"- ({c.weight:g} points) {c.description}" for c in item.question.criteria)
+    result = llm.generate(
+        "rubric_grade",
+        system=RUBRIC_SYSTEM,
+        prompt=(
+            f"Question: {item.question.text}\n\nRubric:\n{rubric}\n\n"
+            f"Reference: {item.question.reference}\n\nAnswer: {text}"
+        ),
+        output=PromptGrade,
     )
     return result.score / 10
