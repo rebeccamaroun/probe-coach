@@ -16,6 +16,10 @@ def percent(rate: dict) -> str:
     return f"{rate['value']:.0%} ({rate['hits']}/{rate['total']})"
 
 
+def short(model: str) -> str:
+    return model.removeprefix("gemini-")
+
+
 st.title("Evaluation")
 if not SUMMARY.exists():
     st.info("No result yet. Run: python -m evaluation.run")
@@ -61,15 +65,15 @@ st.dataframe(
         [
             {
                 "Grader": label,
-                f"Clean answers, {summary['model']}": percent(grading[key]["correct_verdicts"])
+                f"Clean ({short(summary['model'])})": percent(grading[key]["correct_verdicts"])
                 if key in grading
                 else "not run",
-                f"Clean answers, {graders['model']}": percent(
+                f"Clean ({short(graders['model'])})": percent(
                     graders["clean"][key]["correct_verdicts"]
                 )
                 if key in graders["clean"]
                 else "not run",
-                f"Partly right answers, {graders['model']}": percent(
+                f"Partly right ({short(graders['model'])})": percent(
                     graders["partly_right"][key]["correct_verdicts"]
                 ),
             }
